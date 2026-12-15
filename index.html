@@ -80,6 +80,7 @@
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 22px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:14px;height:12px;border-radius:3px;border:1px solid var(--rule)}
+.proto{display:block;width:100%;height:900px;border:0;margin-top:18px;background:transparent}
 .note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
 details{margin-top:12px}
 summary{cursor:pointer;font:500 14px/1.4 var(--sans)}
@@ -142,7 +143,11 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
   <details><summary>Every permit in the check</summary><div class="scroll"><table class="t" id="bttable"><thead><tr><th>City and use</th><th>Permit</th><th>Address</th><th>Zone</th><th>Call</th></tr></thead><tbody></tbody></table></div></details>
   </section>
 
-  <p class="note">See it as a product feature: <a href="prototype/">a clickable prototype of site check inside a rollout workspace</a>, where a team triages a list of candidate sites and expert answers become new rules.</p>
+  <section id="prototype">
+  <h2>The same check inside a rollout workspace</h2>
+  <p class="note">A clickable prototype of how site check could work inside a permitting product. Switch between rollout programs, click any site for the call and the code behind it, and answer a site in the expert queue to watch it become a rule. <a href="prototype/">Open it full page</a>.</p>
+  <iframe id="protoframe" class="proto" src="prototype/?embed=1" title="Prototype: site check in a rollout workspace" loading="lazy"></iframe>
+  </section>
 
   <section id="how">
   <h2>How it works</h2>
@@ -167,7 +172,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="prototype/">Prototype: site check in a rollout workspace</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
+  <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="#prototype">Prototype: site check in a rollout workspace</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
   <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. All data is public; <span id="pulled"></span></p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12 with requests and shapely.</p><pre>pip install requests shapely
 python scripts/pull.py
@@ -294,6 +299,9 @@ async function live(){
  $('#go').disabled=false;
 }
 
+function fitProto(){const f=$('#protoframe');if(!f)return;const fit=()=>{try{const d=f.contentDocument;const m=d&&d.querySelector('main');if(m)f.style.height=Math.ceil(m.getBoundingClientRect().bottom+4)+'px'}catch(e){}};
+ f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});}
+fitProto();
 async function boot(){
  [R,T,B,E]=await Promise.all(['rules.json','data/timelines.json','data/backtest.json','data/examples.json'].map(f=>fetch(f).then(r=>r.json())));
  $('#pulled').textContent=`permit data pulled ${T.pulled}, covering permits issued since ${T.since}.`;
