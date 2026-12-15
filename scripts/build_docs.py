@@ -60,3 +60,27 @@ if extra.exists():
     ex += json.loads(extra.read_text())
 (DOCS / "data" / "examples.json").write_text(json.dumps([e for e in ex if e], indent=1))
 print(json.dumps([e for e in ex if e], indent=1))
+
+# Prototype: three rollout programs built from real permitted sites (and one live lookup), scored by the same rules.
+PROGRAMS = [
+    {"id": "chi-dt", "name": "Drive-through cafes, Chicago", "city": "chicago", "use": "drive_thru", "sites": [
+        ("5947 S Kedzie Ave", "B3-1", "", False), ("2442 W Cermak Rd", "M2-3", "", False), ("3162 N Clybourn Ave", "C1-2", "", False),
+        ("1103 W Bryn Mawr Ave", "B3-5", "", True), ("11207 S Corliss Ave", "PD 1585", "", False), ("564 W Taylor St", "DS-5", "", False)]},
+    {"id": "sf-fr", "name": "Chain retail stores, San Francisco", "city": "sf", "use": "chain_retail", "sites": [
+        ("1868 Lombard St", "NC-3", "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE", False), ("236 Clement St", "NCD", "INNER CLEMENT STREET NEIGHBORHOOD COMMERCIAL", False),
+        ("2175 Market St", "NCT", "UPPER MARKET NEIGHBORHOOD COMMERCIAL TRANSIT", False), ("500 Hayes St", "NCT", "HAYES NCT", False),
+        ("1111 Market St", "C-3-G", "DOWNTOWN- GENERAL", False), ("855 Brannan St", "UMU", "URBAN MIXED USE", False)]},
+    {"id": "chi-wh", "name": "Last-mile depots, Chicago", "city": "chicago", "use": "warehouse", "sites": [
+        ("2900 N Western Ave", "M2-3", "", False), ("4141 S Pulaski Rd", "M3-3", "", False), ("2256 S Blue Island Ave", "C1-2", "", False),
+        ("2920 W Belmont Ave", "B3-3", "", False), ("2260 W 47th St", "PMD 8", "", False), ("1850 E 95th St", "PD 484", "", False)]},
+]
+out = []
+for p in PROGRAMS:
+    tl = T["cities"][p["city"]][p["use"]]
+    sites = []
+    for addr, zone, name, ped in p["sites"]:
+        v = check(p["city"], zone, p["use"], ped, name)
+        sites.append({"addr": addr, "zone": zone, "name": name.title(), "ped": ped, **{k: v.get(k) for k in ("status", "section", "quote", "why", "family")},
+                      "flags": v.get("flags", [])})
+    out.append({**{k: p[k] for k in ("id", "name", "city", "use")}, "timeline": {k: tl.get(k) for k in ("n", "median_days", "p90_days")}, "sites": sites})
+(DOCS / "data" / "programs.json").write_text(json.dumps(out, indent=1))

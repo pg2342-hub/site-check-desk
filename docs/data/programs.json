@@ -1,0 +1,266 @@
+[
+ {
+  "id": "chi-dt",
+  "name": "Drive-through cafes, Chicago",
+  "city": "chicago",
+  "use": "drive_thru",
+  "timeline": {
+   "n": 53,
+   "median_days": 138,
+   "p90_days": 323
+  },
+  "sites": [
+   {
+    "addr": "5947 S Kedzie Ave",
+    "zone": "B3-1",
+    "name": "",
+    "ped": false,
+    "status": "S",
+    "section": "17-3-0207 (Z)",
+    "quote": "Drive-Through Facility: S S S S S S",
+    "why": null,
+    "family": "Business and commercial districts",
+    "flags": []
+   },
+   {
+    "addr": "2442 W Cermak Rd",
+    "zone": "M2-3",
+    "name": "",
+    "ped": false,
+    "status": "S",
+    "section": "17-5-0207 (P)",
+    "quote": "Drive-Through Facility: S S S",
+    "why": null,
+    "family": "Manufacturing districts",
+    "flags": []
+   },
+   {
+    "addr": "3162 N Clybourn Ave",
+    "zone": "C1-2",
+    "name": "",
+    "ped": false,
+    "status": "S",
+    "section": "17-3-0207 (Z)",
+    "quote": "Drive-Through Facility: S S S S S S",
+    "why": null,
+    "family": "Business and commercial districts",
+    "flags": []
+   },
+   {
+    "addr": "1103 W Bryn Mawr Ave",
+    "zone": "B3-5",
+    "name": "",
+    "ped": true,
+    "status": "X",
+    "section": "17-3-0504-H",
+    "quote": "The following uses are expressly prohibited on lots abutting pedestrian streets: ... drive-through facilities",
+    "why": null,
+    "family": "Business and commercial districts",
+    "flags": [
+     "The pedestrian street designation applies to every lot that abuts a pedestrian street (17-3-0503-C)."
+    ]
+   },
+   {
+    "addr": "11207 S Corliss Ave",
+    "zone": "PD 1585",
+    "name": "",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "Planned Development: uses are set by that PD's own ordinance, not the base table.",
+    "family": null,
+    "flags": []
+   },
+   {
+    "addr": "564 W Taylor St",
+    "zone": "DS-5",
+    "name": "",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "Downtown district (Chapter 17-4) with its own use table, not covered here yet.",
+    "family": null,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "id": "sf-fr",
+  "name": "Chain retail stores, San Francisco",
+  "city": "sf",
+  "use": "chain_retail",
+  "timeline": {
+   "n": 19,
+   "median_days": 55,
+   "p90_days": 435
+  },
+  "sites": [
+   {
+    "addr": "1868 Lombard St",
+    "zone": "NC-3",
+    "name": "Neighborhood Commercial, Moderate Scale",
+    "ped": false,
+    "status": "C",
+    "section": "712, Table 712; 703.4",
+    "quote": "Formula Retail: C",
+    "why": null,
+    "family": "Moderate-scale neighborhood commercial (Sec. 712)",
+    "flags": [
+     "On Geary Blvd between 14th and 28th Avenues, formula retail eating and drinking is NP (Table 712 note 5).",
+     "Formula retail means a business with eleven or more other locations open or approved anywhere in the world (Sec. 303.1(b)). The Planning Commission hears it under the Sec. 303(c) findings."
+    ]
+   },
+   {
+    "addr": "236 Clement St",
+    "zone": "NCD",
+    "name": "Inner Clement Street Neighborhood Commercial",
+    "ped": false,
+    "status": "C",
+    "section": "703.4(b); 303.1(e)",
+    "quote": "establishment of a Formula Retail use ... in any Neighborhood Commercial District ... shall require Conditional Use authorization",
+    "why": null,
+    "family": "Neighborhood commercial (Article 7)",
+    "flags": [
+     "Formula retail means a business with eleven or more other locations open or approved anywhere in the world (Sec. 303.1(b)). The Planning Commission hears it under the Sec. 303(c) findings."
+    ]
+   },
+   {
+    "addr": "2175 Market St",
+    "zone": "NCT",
+    "name": "Upper Market Neighborhood Commercial Transit",
+    "ped": false,
+    "status": "C",
+    "section": "703.4(b); 303.1(e)",
+    "quote": "establishment of a Formula Retail use ... in any Neighborhood Commercial District ... shall require Conditional Use authorization",
+    "why": null,
+    "family": "Neighborhood commercial (Article 7)",
+    "flags": [
+     "Formula retail means a business with eleven or more other locations open or approved anywhere in the world (Sec. 303.1(b)). The Planning Commission hears it under the Sec. 303(c) findings."
+    ]
+   },
+   {
+    "addr": "500 Hayes St",
+    "zone": "NCT",
+    "name": "Hayes Nct",
+    "ped": false,
+    "status": "X",
+    "section": "303.1(f)(1)",
+    "quote": "All Formula Retail Uses are not permitted in the following districts: RH Districts, RM Districts, Hayes-Gough NCT District, North Beach NCD, Chinatown Visitor Retail District",
+    "why": null,
+    "family": "Named district rule",
+    "flags": []
+   },
+   {
+    "addr": "1111 Market St",
+    "zone": "C-3-G",
+    "name": "Downtown- General",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "District or use not in the rule table yet.",
+    "family": null,
+    "flags": []
+   },
+   {
+    "addr": "855 Brannan St",
+    "zone": "UMU",
+    "name": "Urban Mixed Use",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "District or use not in the rule table yet.",
+    "family": null,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "id": "chi-wh",
+  "name": "Last-mile depots, Chicago",
+  "city": "chicago",
+  "use": "warehouse",
+  "timeline": {
+   "n": 65,
+   "median_days": 99,
+   "p90_days": 340
+  },
+  "sites": [
+   {
+    "addr": "2900 N Western Ave",
+    "zone": "M2-3",
+    "name": "",
+    "ped": false,
+    "status": "P",
+    "section": "17-5-0207 (HH)",
+    "quote": "Warehousing, Wholesaling and Freight Movement (except as more specifically regulated): P P P",
+    "why": null,
+    "family": "Manufacturing districts",
+    "flags": []
+   },
+   {
+    "addr": "4141 S Pulaski Rd",
+    "zone": "M3-3",
+    "name": "",
+    "ped": false,
+    "status": "P",
+    "section": "17-5-0207 (HH)",
+    "quote": "Warehousing, Wholesaling and Freight Movement (except as more specifically regulated): P P P",
+    "why": null,
+    "family": "Manufacturing districts",
+    "flags": []
+   },
+   {
+    "addr": "2256 S Blue Island Ave",
+    "zone": "C1-2",
+    "name": "",
+    "ped": false,
+    "status": "P",
+    "section": "17-3-0207 (WW)",
+    "quote": "Warehousing, Wholesaling and Freight Movement: - - - P P P",
+    "why": null,
+    "family": "Business and commercial districts",
+    "flags": []
+   },
+   {
+    "addr": "2920 W Belmont Ave",
+    "zone": "B3-3",
+    "name": "",
+    "ped": false,
+    "status": "X",
+    "section": "17-3-0207 (WW)",
+    "quote": "Warehousing, Wholesaling and Freight Movement: - - - P P P",
+    "why": null,
+    "family": "Business and commercial districts",
+    "flags": []
+   },
+   {
+    "addr": "2260 W 47th St",
+    "zone": "PMD 8",
+    "name": "",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "Planned Manufacturing District: subarea rules differ.",
+    "family": null,
+    "flags": []
+   },
+   {
+    "addr": "1850 E 95th St",
+    "zone": "PD 484",
+    "name": "",
+    "ped": false,
+    "status": "EXPERT",
+    "section": null,
+    "quote": null,
+    "why": "Planned Development: uses are set by that PD's own ordinance, not the base table.",
+    "family": null,
+    "flags": []
+   }
+  ]
+ }
+]
