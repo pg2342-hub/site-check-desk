@@ -25,19 +25,34 @@ chi = B["cities"]["chicago"]
 sf = B["cities"]["sf"]
 dt, wh, fr = chi["drive_thru"], chi["warehouse"], sf["chain_retail"]
 n_dt, n_wh, n_fr = len(dt["cases"]), len(wh["cases"]), len(fr["cases"])
-x_dt = dt["tally"].get("X", 0)
+t = lambda s, k: s["tally"].get(k, 0)
 B["point"] = (
-    f"<b>{dt['tally'].get('S', 0)} of the {n_dt}</b> new drive-throughs Chicago permitted since 2019 sit in districts where the table says "
-    f"special use, so each one needed a hearing, and <b>{x_dt}</b> sit on a pedestrian street, where the code bans them. The other "
-    f"{dt['tally'].get('EXPERT', 0)} are in Planned Developments and other districts the tool routes to an expert. In San Francisco, "
-    f"<b>{fr['tally'].get('C', 0)} of {n_fr}</b> permits that name formula retail are in neighborhood commercial districts, where the tool says conditional use."
+    f"<b>{t(dt, 'S')} of the {n_dt}</b> new drive-through projects Chicago permitted since 2019 sit in districts where the table says "
+    f"special use, which means a Zoning Board of Appeals hearing before the building permit. {t(dt, 'EXPERT')} are in Planned Developments "
+    f"and other districts the tool sends to an expert. In San Francisco, <b>{t(fr, 'C')} of {n_fr}</b> formula retail projects are in "
+    f"neighborhood commercial districts, where the tool says conditional use. Each project is counted once per address, after dropping "
+    f"revision and foundation-only permits and keyword matches that are not this kind of project."
 )
+xs = [(city, use, c) for city, uses in B["cities"].items() for use, s_ in uses.items() for c in s_["cases"] if c["verdict"] == "X"]
 B["note"] = (
-    f"The surprise is warehouses: {wh['tally'].get('EXPERT', 0)} of {n_wh} new Chicago warehouses since 2019 are in Planned Developments "
-    f"or Planned Manufacturing Districts, where the base table does not decide and the tool routes to an expert. A rule table alone covers the "
-    f"easy quarter of industrial sites; the rest is reading each PD ordinance. The one warehouse case the tool calls not allowed is a permit to "
-    f"convert a ground-floor warehouse to retail in a B3 district, which is the code working as written."
+    f"Warehouses are where a rule table runs out. {t(wh, 'EXPERT')} of {n_wh} new Chicago warehouse projects since 2019 are in Planned "
+    f"Developments or Planned Manufacturing Districts, where the base table does not decide. That is expected, since many large Chicago sites "
+    f"must be built as Planned Developments, and it means most industrial sites need someone to read that district's own ordinance. "
+    + (f"{len(xs)} issued project{'s' if len(xs) != 1 else ''} got a not allowed call ("
+       + "; ".join(f"{c['address'].title()}, zone {c['zone']}" for _, _, c in xs[:4])
+       + "), which an expert should look at: the permit may predate the rule, or the lookup may be wrong."
+       if xs else "No issued project got a not allowed call.")
 )
+# Raw work descriptions name businesses; keep them in data/ for the record but not on the page.
+for uses in B["cities"].values():
+    for s_ in uses.values():
+        for c in s_["cases"]:
+            c.pop("description", None)
+for uses in T["cities"].values():
+    for s_ in uses.values():
+        for c in s_.get("slowest", []):
+            c.pop("description", None)
+(DOCS / "data" / "timelines.json").write_text(json.dumps(T))
 (DOCS / "data" / "backtest.json").write_text(json.dumps(B))
 
 
@@ -70,7 +85,7 @@ PROGRAMS = [
         ("1868 Lombard St", "NC-3", "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE", False), ("236 Clement St", "NCD", "INNER CLEMENT STREET NEIGHBORHOOD COMMERCIAL", False),
         ("2175 Market St", "NCT", "UPPER MARKET NEIGHBORHOOD COMMERCIAL TRANSIT", False), ("500 Hayes St", "NCT", "HAYES NCT", False),
         ("1111 Market St", "C-3-G", "DOWNTOWN- GENERAL", False), ("855 Brannan St", "UMU", "URBAN MIXED USE", False)]},
-    {"id": "chi-wh", "name": "Last-mile depots, Chicago", "city": "chicago", "use": "warehouse", "sites": [
+    {"id": "chi-wh", "name": "Warehouses, Chicago", "city": "chicago", "use": "warehouse", "sites": [
         ("2900 N Western Ave", "M2-3", "", False), ("4141 S Pulaski Rd", "M3-3", "", False), ("2256 S Blue Island Ave", "C1-2", "", False),
         ("2920 W Belmont Ave", "B3-3", "", False), ("2260 W 47th St", "PMD 8", "", False), ("1850 E 95th St", "PD 484", "", False)]},
 ]

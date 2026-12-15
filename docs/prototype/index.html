@@ -95,7 +95,7 @@ const ORDER={P:0,NEW:1,S:2,C:2,EXPERT:3,X:4};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let P=[],cur=0,sel=0;const learned={};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
-function status(s,p){const k=p.city+'|'+p.use+'|'+s.zone;return s.status==='EXPERT'&&learned[k]?'NEW':s.status}
+function status(s,p){const k=p.city+'|'+p.use+'|'+s.zone+'|'+(s.name||'');return s.status==='EXPERT'&&learned[k]?'NEW':s.status}
 function draw(){
  const p=P[cur];document.getElementById('pname').textContent=p.name;
  const sites=p.sites.map((s,i)=>({...s,i,st:status(s,p)})).sort((a,b)=>ORDER[a.st]-ORDER[b.st]);
@@ -109,9 +109,9 @@ function draw(){
  pane();
 }
 function pane(){
- const p=P[cur],s=p.sites[sel],st=status(s,p),k=p.city+'|'+p.use+'|'+s.zone;
+ const p=P[cur],s=p.sites[sel],st=status(s,p),k=p.city+'|'+p.use+'|'+s.zone+'|'+(s.name||'');
  let h=`<h2>${esc(s.addr)}</h2><div class="sub">${p.city==='sf'?'San Francisco':'Chicago'} · ${esc(s.zone)}${s.name?' · '+esc(s.name):''}</div><span class="badge s-${st}">${WORD[st]}</span> <span style="font-size:13.5px;color:var(--ink-2)">${esc(st==='NEW'?'Answered from an expert rule (pending review)':LONG[st])}</span>`;
- if(st==='NEW'){const L=learned[k];h+=`<h3>Expert rule</h3><div class="quote">${esc(L.zone)} · ${esc(L.call)}<br>${esc(L.cite)}</div><p class="newrule">Saved by ${esc(L.who)}. Applies to every ${p.use==='warehouse'?'depot':'site'} in ${esc(L.zone)} until reviewed.</p>`}
+ if(st==='NEW'){const L=learned[k];h+=`<h3>Expert rule</h3><div class="quote">${esc(L.zone)} · ${esc(L.call)}<br>${esc(L.cite)}</div><p class="newrule">Saved by ${esc(L.who)}. Applies to every ${p.use==='warehouse'?'site':'site'} in ${esc(L.zone)} until reviewed.</p>`}
  else if(s.quote) h+=`<h3>The rule</h3><div class="quote">${esc(s.quote)}<br>${esc(s.section)}</div>`;
  const li=[];
  if(st==='S') li.push('Zoning Board of Appeals special use hearing (17-13-0900) before the building permit.');
@@ -130,7 +130,7 @@ function pane(){
  if(fs) fs.onclick=()=>{const call=document.getElementById('fcall').value,cite=document.getElementById('fcite').value.trim();
   if(!call||!cite){toast('Pick a call and name the section you read, so the rule can be reviewed.');return}
   learned[k]={zone:s.zone,call,cite,who:'permit expert'};
-  const more=P.flatMap(pp=>pp.city===p.city&&pp.use===p.use?pp.sites.filter(x=>x.zone===s.zone):[]).length;
+  const more=P.flatMap(pp=>pp.city===p.city&&pp.use===p.use?pp.sites.filter(x=>x.zone===s.zone&&(x.name||'')===(s.name||'')):[]).length;
   toast(`Saved. ${s.zone} is now answered for ${more} site${more>1?'s':''} in this rollout and for every future one.`);draw()};
 }
 fetch('../data/programs.json').then(r=>r.json()).then(d=>{P=d;

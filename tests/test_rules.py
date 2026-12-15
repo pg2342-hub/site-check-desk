@@ -45,3 +45,25 @@ def test_unknown_district_is_never_answered():
 def test_sf_map_name_for_hayes_gough_still_bans_chains():
     # the zoning map labels Hayes-Gough NCT as "HAYES NCT"
     assert check("sf", "NCT", "chain_retail", name="HAYES NCT")["status"] == "X"
+
+
+def test_formula_restaurant_flag_in_named_nc_district():
+    v = check("sf", "NCD", "chain_retail", name="IRVING STREET NEIGHBORHOOD COMMERCIAL")
+    assert v["status"] == "C"
+    assert any("303.1(f)(2)" in f for f in v["flags"])
+
+
+def test_clean_drops_negations_and_duplicate_addresses():
+    import pull
+    rows = [
+        {"street_number": "1", "street_name": "Main", "street_suffix": "St", "description": "tutoring (no formula retail)", "filed_date": "2020-01-01"},
+        {"street_number": "2", "street_name": "Main", "street_suffix": "St", "description": "establish formula retail use", "filed_date": "2020-02-01"},
+        {"street_number": "2", "street_name": "Main", "street_suffix": "St", "description": "formula retail, revision", "filed_date": "2020-03-01"},
+        {"street_number": "3", "street_name": "Main", "street_suffix": "St", "description": "install signs for formula retail", "filed_date": "2020-01-01"},
+        {"street_number": "4", "street_name": "Main", "street_suffix": "St", "description": "new formula retail store", "filed_date": "2021-01-01"},
+        {"street_number": "4", "street_name": "Main", "street_suffix": "St", "description": "formula retail tenant improvement", "filed_date": "2020-06-01"},
+    ]
+    out, counts = pull.clean("sf", "chain_retail", rows, "filed_date")
+    assert [r["street_number"] for r in out] == ["2", "4"]
+    assert out[1]["filed_date"] == "2020-06-01"
+    assert counts == {"permits_matched": 6, "dropped_not_this_use": 3, "dropped_same_address": 1}

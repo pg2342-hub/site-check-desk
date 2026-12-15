@@ -2,7 +2,7 @@
 
 Runs in GitHub Actions (city open-data portals). Writes data/timelines.json and data/backtest.json.
 """
-import json, statistics, sys, time, pathlib, datetime as dt
+import json, re, statistics, sys, time, pathlib, datetime as dt
 import requests
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from site_check import check
@@ -65,10 +65,42 @@ CHI_QUERIES = {
     "warehouse": "permit_type='PERMIT - NEW CONSTRUCTION' AND upper(work_description) like '%WAREHOUSE%'",
     "chain_retail": "permit_type='PERMIT - RENOVATION/ALTERATION' AND upper(work_description) like '%RETAIL%' AND upper(work_description) like '%INTERIOR%'",
 }
+# Keyword searches pull in permits that are not a new project of this type. Drop them, and keep one permit per address
+# (the city files separate foundation, superstructure and revision permits for one building).
+COMMON_X = r"FOUNDATION ONLY|REVISION|REINSTATE|EXTENSION OF PERMIT|TEMPORARY"
+EXCLUDE = {
+    ("chicago", "drive_thru"): COMMON_X + r"|CAR ?WASH|GAS STATION|FUEL|BANK|\bATM\b|CURRENCY EXCHANGE",
+    ("chicago", "warehouse"): COMMON_X + r"|INTERIOR|REPAIR|FROM WAREHOUSE|CONVERT FROM|CNG|FUELING|PARKING LOT|CONVEYOR",
+    ("chicago", "chain_retail"): COMMON_X,
+    ("sf", "chain_retail"): COMMON_X + r"|\bNO FORMULA|NON[- ]?FORMULA|NOT (A )?FORMULA|\bSIGNS?\b|ACCESSIB|DISABLED ACCESS|TO DOCUMENT|LEGALIZ",
+    ("sf", "warehouse"): COMMON_X,
+}
+
+
+def clean(city, use, rows, start):
+    """Drop keyword false positives, then keep the earliest-filed permit at each address."""
+    desc = lambda r: (r.get("work_description") or r.get("description") or "").upper()
+    kept = [r for r in rows if not re.search(EXCLUDE[(city, use)], desc(r))]
+    by_addr = {}
+    for r in sorted(kept, key=lambda r: r.get(start) or "9999"):
+        by_addr.setdefault(re.sub(r"\s+", " ", addr(r).upper()), r)
+    out = list(by_addr.values())
+    LOG.append(f"{city} {use}: {len(rows)} permits matched, {len(rows) - len(kept)} dropped as not a new project of this type, "
+               f"{len(kept) - len(out)} duplicate permits at the same address, {len(out)} projects kept")
+    return out, {"permits_matched": len(rows), "dropped_not_this_use": len(rows) - len(kept), "dropped_same_address": len(kept) - len(out)}
+
+
 SF_QUERIES = {
     "chain_retail": "upper(description) like '%FORMULA RETAIL%' AND NOT upper(description) like '%NON%FORMULA%' AND NOT upper(description) like '%NOT FORMULA%'",
     "warehouse": "upper(proposed_use) like '%WAREHOUSE%' AND upper(permit_type_definition) like '%NEW CONSTRUCTION%'",
 }
+
+
+def ped_where(lat, lon):
+    """A building's point can sit back from the street, so test a ~25 m box around it against the pedestrian street layer."""
+    la, lo, dy, dx = float(lat), float(lon), 0.00023, 0.0003
+    ring = f"{lo-dx} {la-dy}, {lo+dx} {la-dy}, {lo+dx} {la+dy}, {lo-dx} {la+dy}, {lo-dx} {la-dy}"
+    return f"intersects(the_geom,'POLYGON (({ring}))')"
 
 
 def chi_zone(lat, lon):
@@ -76,7 +108,7 @@ def chi_zone(lat, lon):
     rows = get(CHI_ZONES, {"$select": "zone_class,pd_num", "$where": where, "$limit": 2})
     if not rows:
         return None
-    ped = get(CHI_PED, {"$select": "name", "$where": where, "$limit": 1})
+    ped = get(CHI_PED, {"$select": "name", "$where": ped_where(lat, lon), "$limit": 1})
     rows[0]["pedstreet_"] = ped[0]["name"] if ped else None
     return rows[0]
 
@@ -124,9 +156,9 @@ def main():
     timelines, backtest, samples = {"chicago": {}, "sf": {}}, {"chicago": {}, "sf": {}}, {}
     for use, where in CHI_QUERIES.items():
         rows = get(CHI_PERMITS, {"$where": f"({where}) AND issue_date >= '{SINCE}'", "$limit": 5000, "$order": "issue_date DESC"})
-        LOG.append(f"chicago {use}: {len(rows)} rows; keys={sorted(rows[0].keys()) if rows else []}")
         samples[f"chicago_{use}"] = rows[:2]
-        timelines["chicago"][use] = summarize(rows, "application_start_date", "issue_date", "permit_")
+        rows, counts = clean("chicago", use, rows, "application_start_date")
+        timelines["chicago"][use] = {**summarize(rows, "application_start_date", "issue_date", "permit_"), **counts}
         if use == "chain_retail":
             continue
         tally, cases = {}, []
@@ -145,12 +177,12 @@ def main():
                           "verdict": st, "section": v.get("section"), "why": v.get("why"),
                           "description": (r.get("work_description") or "")[:200]})
             time.sleep(0.15)
-        backtest["chicago"][use] = {"tally": tally, "cases": cases}
+        backtest["chicago"][use] = {"tally": tally, "cases": cases, "projects": len(rows)}
     for use, where in SF_QUERIES.items():
         rows = get(SF_PERMITS, {"$where": f"({where}) AND issued_date >= '{SINCE}'", "$limit": 5000, "$order": "issued_date DESC"})
-        LOG.append(f"sf {use}: {len(rows)} rows; keys={sorted(rows[0].keys()) if rows else []}")
         samples[f"sf_{use}"] = rows[:2]
-        timelines["sf"][use] = summarize(rows, "filed_date", "issued_date", "permit_number")
+        rows, counts = clean("sf", use, rows, "filed_date")
+        timelines["sf"][use] = {**summarize(rows, "filed_date", "issued_date", "permit_number"), **counts}
         tally, cases = {}, []
         for r in rows[:400]:
             loc = r.get("location") or {}
@@ -168,7 +200,7 @@ def main():
                           "zone": z.get("zoning_sim"), "district": z.get("districtna"), "verdict": st,
                           "section": v.get("section"), "why": v.get("why"),
                           "description": (r.get("description") or "")[:200]})
-        backtest["sf"][use] = {"tally": tally, "cases": cases}
+        backtest["sf"][use] = {"tally": tally, "cases": cases, "projects": len(rows)}
     extra = ped_example()
     if extra:
         (OUT / "extra_examples.json").write_text(json.dumps(extra, indent=1))
