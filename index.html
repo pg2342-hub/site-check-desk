@@ -139,7 +139,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
   <p class="point" id="btpoint"></p>
   <div class="bt" id="btrows"></div>
   <p class="note" id="btnote"></p>
-  <details><summary>Every permit in the check</summary><div class="scroll"><table class="t" id="bttable"><thead><tr><th>City and use</th><th>Permit</th><th>Address</th><th>Zone</th><th>Call</th><th>Work description</th></tr></thead><tbody></tbody></table></div></details>
+  <details><summary>Every permit in the check</summary><div class="scroll"><table class="t" id="bttable"><thead><tr><th>City and use</th><th>Permit</th><th>Address</th><th>Zone</th><th>Call</th></tr></thead><tbody></tbody></table></div></details>
   </section>
 
   <p class="note">See it as a product feature: <a href="prototype/">a clickable prototype of site check inside a rollout workspace</a>, where a team triages a list of candidate sites and expert answers become new rules.</p>
@@ -150,7 +150,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
     <div class="step"><h3>Locate</h3>The address goes to OpenStreetMap for a point, then to the city's zoning map for the district under that point.</div>
     <div class="step"><h3>Look up</h3>A hand-read rule table maps district and use to P, S or C, or not allowed, with the code text quoted. No model guesses a zoning answer.</div>
     <div class="step"><h3>Flag</h3>Overlays that change the answer: Chicago pedestrian streets, San Francisco's formula retail rules, named districts that ban chains.</div>
-    <div class="step"><h3>Time it</h3>Every similar permit the city issued since 2019, from filing to issue, so the timeline is a real distribution, not a guess.</div>
+    <div class="step"><h3>Time it</h3>Every similar building permit the city issued since 2019, from filing to issue, one per address. Each dot on the chart is one permit. Zoning hearings come before filing and are not in these numbers.</div>
   </div>
   </section>
 
@@ -168,7 +168,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="prototype/">Prototype: site check in a rollout workspace</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
-  <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. Nothing is synthetic; <span id="pulled"></span></p></div>
+  <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. All data is public; <span id="pulled"></span></p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12 with requests and shapely.</p><pre>pip install requests shapely
 python scripts/pull.py
 python -m pytest</pre></div>
@@ -220,10 +220,10 @@ function slowList(city,u,v,tl){
  if(v.standard&&v.status!=='X') li.push(['','Use standard '+v.standard+' applies on top of the district table.']);
  for(const f of v.flags) li.push([v.ped?'hard':'',f]);
  if(v.status==='EXPERT') li.push(['hard',v.why]);
- if(tl&&tl.n>=8){
-  li.push(['soft',`Half of the ${tl.n} similar permits took over ${Math.round(tl.median_days)} days from filing to issue; 1 in 10 took over ${tl.p90_days} days.`]);
+ if(tl&&tl.n>=10){
+  li.push(['soft',`Half of the ${tl.n} similar building permits took over ${Math.round(tl.median_days)} days from filing to issue; 1 in 10 took over ${tl.p90_days} days. Any zoning hearing comes on top of this.`]);
   if(tl.slowest&&tl.slowest[0]) li.push(['',`Slowest: ${tl.slowest[0].days} days at ${tidy(tl.slowest[0].address)} (permit ${tl.slowest[0].permit}).`]);
- } else if(tl&&tl.n) li.push(['',`Only ${tl.n} similar permits since ${T.since}, so treat the timeline as thin.`]);
+ } else if(tl&&tl.n) li.push(['',`Only ${tl.n} similar permits since ${T.since}, fewer than 10, so treat the timeline as thin.`]);
  return li;
 }
 
@@ -243,7 +243,7 @@ function timeline(tl){
  <line x1="${x(tl.p90_days)}" x2="${x(tl.p90_days)}" y1="${top+4}" y2="${top+56}" stroke="var(--ink)" stroke-dasharray="3 3"/>
  <text x="${x(tl.p90_days)}" y="${top+12}" text-anchor="${x(tl.p90_days)>W-80?'end':'start'}" dx="${x(tl.p90_days)>W-80?-4:4}">1 in 10 slower</text>
  <line x1="${L}" x2="${Rr}" y1="${top+58}" y2="${top+58}" stroke="var(--rule)"/>${ticks}</svg>
- <p class="tlcap">Each dot is one permit issued since ${esc(T.since)}, filing to issue. The green band is the middle half.</p></div>`;
+ <p class="tlcap">Each dot is one building permit issued since ${esc(T.since)}, filing to issue. The green band is the middle half. Zoning hearings happen before filing and are not included.</p></div>`;
 }
 
 function render(site){
@@ -266,25 +266,28 @@ async function live(){
  document.querySelectorAll('.ex').forEach(b=>b.setAttribute('aria-pressed','false'));
  $('#go').disabled=true;setMsg('Finding the address on OpenStreetMap...','busy');
  try{
-  const g=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
+  const g=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(q))).json();
   if(!g.length) throw new Error('OpenStreetMap could not find that address. Try adding the city.');
-  const lat=+g[0].lat, lon=+g[0].lon;
-  let city=null;
-  if(lat>41.64&&lat<42.03&&lon>-87.95&&lon<-87.52) city='chicago';
-  if(lat>37.70&&lat<37.84&&lon>-122.52&&lon<-122.35) city='sf';
-  if(!city) throw new Error('That address is outside Chicago and San Francisco, the two cities in the rule table.');
+  const inCity=r=>{const a=+r.lat,o=+r.lon;return a>41.64&&a<42.03&&o>-87.95&&o<-87.52?'chicago':a>37.70&&a<37.84&&o>-122.52&&o<-122.35?'sf':null};
+  const hits=g.filter(inCity);
+  if(!hits.length) throw new Error('That address is outside Chicago and San Francisco, the two cities in the rule table.');
+  const far=hits.find(r=>Math.hypot((+r.lat-+hits[0].lat)*111000,(+r.lon-+hits[0].lon)*83000)>150);
+  if(far) throw new Error(`That matched more than one place, for example ${hits[0].display_name.split(',').slice(0,3).join(',')} and ${far.display_name.split(',').slice(0,3).join(',')}. Add a ZIP code or cross street so the check uses the right lot.`);
+  const lat=+hits[0].lat, lon=+hits[0].lon, city=inCity(hits[0]);
   setMsg('Looking up the zoning district on the city map...','busy');
   let zone,name='',ped=false;
   const pt=`intersects(the_geom,'POINT (${lon} ${lat})')`;
+  const dy=0.00023,dx=0.0003,box=`intersects(the_geom,'POLYGON ((${lon-dx} ${lat-dy}, ${lon+dx} ${lat-dy}, ${lon+dx} ${lat+dy}, ${lon-dx} ${lat+dy}, ${lon-dx} ${lat-dy}))')`;
   if(city==='chicago'){
    const [z,p]=await Promise.all([
     fetch('https://data.cityofchicago.org/resource/dj47-wfun.json?$select=zone_class&$where='+encodeURIComponent(pt)).then(r=>r.json()),
-    fetch('https://data.cityofchicago.org/resource/v6kn-gc9b.json?$select=name&$where='+encodeURIComponent(pt)).then(r=>r.json())]);
+    fetch('https://data.cityofchicago.org/resource/v6kn-gc9b.json?$select=name&$where='+encodeURIComponent(box)).then(r=>r.json())]);
    if(z[0]){zone=z[0].zone_class;ped=p.length>0}
   } else {
    const z=await (await fetch('https://data.sf.gov/resource/3i4a-hu95.json?$select=zoning_sim,districtna&$where='+encodeURIComponent(pt))).json();
    if(z[0]){zone=z[0].zoning_sim;name=z[0].districtna||''}
   }
+  if(!zone) throw new Error(`No ${CITY[city]} zoning district under that point. It may be just outside city limits (the search area also takes in nearby suburbs), or on a street or park with no district.`);
   render({city,u:use,addr:q.replace(/,\s*(chicago|san francisco|sf)\s*(,.*)?$/i,''),zone,name,ped,via:'Live lookup now'});
   setMsg('Done. Address from OpenStreetMap, district from the city zoning map.','ok');
  }catch(e){setMsg(/fetch/i.test(e.message||'')?'A city or map service did not answer. Try again in a minute; the examples still work.':(e.message||'A lookup failed. The examples still work.'),'err')}
@@ -315,7 +318,7 @@ function backtest(){
   const answered=n-(s.tally.EXPERT||0);
   const parts=order.filter(k=>s.tally[k]).map(k=>`${s.tally[k]} ${k==='EXPERT'?'to an expert':k==='X'?'not allowed':k==='P'?'by right':'hearing'}`).join(', ');
   rows.push(`<div class="btrow"><div><b>${CITY[city]}, ${USE[u].toLowerCase()}</b><span class="sub">${parts}</span></div><div class="bar" role="img" aria-label="${parts}">${bar}</div><div class="btn">${answered}<span>of ${n} answered</span></div></div>`);
-  for(const c of s.cases) tb+=`<tr><td>${CITY[city]}, ${USE[u].toLowerCase()}</td><td class="n">${esc(c.permit)}</td><td>${esc(tidy(c.address))}</td><td class="n">${esc(c.zone)}${c.district&&c.district!==c.zone?'<br>'+esc(c.district.toLowerCase()):''}</td><td>${WORD[c.verdict]}</td><td>${esc(c.description)}</td></tr>`;
+  for(const c of s.cases) tb+=`<tr><td>${CITY[city]}, ${USE[u].toLowerCase()}</td><td class="n">${esc(c.permit)}</td><td>${esc(tidy(c.address))}</td><td class="n">${esc(c.zone)}${c.district&&c.district!==c.zone?'<br>'+esc(c.district.toLowerCase()):''}</td><td>${WORD[c.verdict]}</td></tr>`;
  }
  $('#btrows').innerHTML=rows.join('')+`<div class="legend"><span><i class="k-P"></i>Allowed by right</span><span><i class="k-S"></i>Hearing</span><span><i class="k-X"></i>Not allowed</span><span><i class="k-EXPERT"></i>Sent to an expert</span></div>`;
  $('#bttable tbody').innerHTML=tb;

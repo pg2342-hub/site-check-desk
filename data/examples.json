@@ -2,47 +2,47 @@
  {
   "city": "chicago",
   "u": "drive_thru",
-  "addr": "5947 S Kedzie Ave",
-  "zone": "B3-1",
+  "addr": "255 W Garfield Blvd",
+  "zone": "B3-2",
   "name": "",
   "ped": false,
-  "via": "Site of permit 101087047, issued 2026-11-24"
+  "via": "Site of permit 100795761, issued 2019-10-07"
  },
  {
   "city": "chicago",
   "u": "warehouse",
-  "addr": "10310 S Woodlawn Ave",
-  "zone": "M3-3",
+  "addr": "4647 W Polk St",
+  "zone": "M2-2",
   "name": "",
   "ped": false,
-  "via": "Site of permit 101078843, issued 2026-07-10"
+  "via": "Site of permit 100808740, issued 2019-12-20"
  },
  {
   "city": "chicago",
   "u": "warehouse",
-  "addr": "2260 W 47th St",
-  "zone": "PMD 8",
+  "addr": "1216 W Cortez St",
+  "zone": "PMD 2",
   "name": "",
   "ped": false,
-  "via": "Site of permit 101074708, issued 2026-07-17"
+  "via": "Site of permit 100818550, issued 2019-10-04"
  },
  {
   "city": "sf",
   "u": "chain_retail",
-  "addr": "3550 Mission St",
+  "addr": "3501 Geary Bl",
   "zone": "NCD",
-  "name": "MISSION BERNAL NEIGHBORHOOD COMMERCIAL DISTRICT",
+  "name": "GEARY BOULEVARD NEIGHBORHOOD COMMERCIAL DISTRICT",
   "ped": false,
-  "via": "Site of permit 202210214944, issued 2022-11-15"
+  "via": "Site of permit 201807114348, issued 2020-03-04"
  },
  {
   "city": "sf",
   "u": "drive_thru",
-  "addr": "1868 Lombard St",
+  "addr": "2498 Lombard St",
   "zone": "NC-3",
   "name": "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE",
   "ped": false,
-  "via": "Site of permit 202607024499 (a formula retail permit)"
+  "via": "Site of permit 202002073801 (a formula retail permit)"
  },
  {
   "city": "chicago",

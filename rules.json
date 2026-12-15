@@ -3,7 +3,7 @@
  "uses": {
   "drive_thru": "Drive-through coffee or quick-service restaurant",
   "chain_retail": "Small-format chain retail store",
-  "warehouse": "Warehouse or last-mile distribution"
+  "warehouse": "Warehouse or distribution building"
  },
  "cities": {
   "chicago": {
@@ -85,8 +85,7 @@
       "chain_retail": {
        "status": "P",
        "section": "17-5-0207 (BB)",
-       "quote": "Retail Sales, General: P P P",
-       "caveat": "The table adds a limit on accessory sales of goods produced on site (20% of on-site floor area). A stand-alone store is still P."
+       "quote": "Retail Sales, General: P P P"
       },
       "warehouse": {
        "status": "P",
@@ -150,8 +149,7 @@
        "section": "703.4(b); 303.1(e)",
        "quote": "establishment of a Formula Retail use ... in any Neighborhood Commercial District ... shall require Conditional Use authorization"
       }
-     },
-     "fallthrough": true
+     }
     },
     {
      "match": "^NC-2$",
@@ -243,11 +241,11 @@
     },
     {
      "applies_to": [
-      "drive_thru"
+      "chain_retail"
      ],
      "name_match": "BROADWAY|UPPER FILLMORE|NORIEGA|IRVING|TARAVAL|JUDAH",
      "section": "303.1(f)(2)",
-     "note": "Formula Retail Restaurant and Limited Restaurant uses are not permitted in this district (Sec. 303.1(f)(2)), so a chain cafe is out even without a drive-up."
+     "note": "If the chain is a restaurant or limited restaurant, Sec. 303.1(f)(2) does not permit it in this district, hearing or not."
     }
    ],
    "expert": [

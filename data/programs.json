@@ -5,9 +5,9 @@
   "city": "chicago",
   "use": "drive_thru",
   "timeline": {
-   "n": 53,
-   "median_days": 138,
-   "p90_days": 323
+   "n": 45,
+   "median_days": 156,
+   "p90_days": 390
   },
   "sites": [
    {
@@ -92,8 +92,8 @@
   "city": "sf",
   "use": "chain_retail",
   "timeline": {
-   "n": 19,
-   "median_days": 55,
+   "n": 12,
+   "median_days": 98.5,
    "p90_days": 435
   },
   "sites": [
@@ -180,13 +180,13 @@
  },
  {
   "id": "chi-wh",
-  "name": "Last-mile depots, Chicago",
+  "name": "Warehouses, Chicago",
   "city": "chicago",
   "use": "warehouse",
   "timeline": {
-   "n": 65,
-   "median_days": 99,
-   "p90_days": 340
+   "n": 35,
+   "median_days": 106,
+   "p90_days": 384
   },
   "sites": [
    {
