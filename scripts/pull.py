@@ -1,0 +1,141 @@
+"""Pull permit timelines and backtest the rule table against permits the cities actually issued.
+
+Runs in GitHub Actions (city open-data portals). Writes data/timelines.json and data/backtest.json.
+"""
+import json, statistics, sys, time, pathlib, datetime as dt
+import requests
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from site_check import check
+
+OUT = pathlib.Path(__file__).parent.parent / "data"
+OUT.mkdir(exist_ok=True)
+S = requests.Session()
+S.headers["User-Agent"] = "site-check-desk (github.com/pg2342-hub/site-check-desk)"
+LOG = []
+
+CHI_PERMITS = "https://data.cityofchicago.org/resource/ydr8-5enu.json"
+CHI_ZONES = "https://data.cityofchicago.org/resource/dj47-wfun.json"
+SF_PERMITS = "https://data.sfgov.org/resource/i98e-djp9.json"
+SF_ZONES = "https://data.sfgov.org/resource/3i4a-hu95.json"
+
+
+def get(url, params, tries=4):
+    for i in range(tries):
+        try:
+            r = S.get(url, params=params, timeout=90)
+            if r.status_code == 200:
+                return r.json()
+            LOG.append(f"{r.status_code} {url} {params} {r.text[:300]}")
+        except Exception as e:  # network hiccup
+            LOG.append(f"ERR {url} {e}")
+        time.sleep(2 * (i + 1))
+    return []
+
+
+def days(a, b):
+    try:
+        return (dt.datetime.fromisoformat(b[:19]) - dt.datetime.fromisoformat(a[:19])).days
+    except Exception:
+        return None
+
+
+def summarize(rows, start, end, ident):
+    ds = sorted(d for r in rows if (d := days(r.get(start, ""), r.get(end, ""))) is not None and d >= 0)
+    if not ds:
+        return {"n": 0}
+    q = lambda p: ds[min(len(ds) - 1, int(p * len(ds)))]
+    slow = sorted(rows, key=lambda r: -(days(r.get(start, ""), r.get(end, "")) or -1))[:3]
+    return {"n": len(ds), "median_days": statistics.median(ds), "p25_days": q(0.25), "p75_days": q(0.75),
+            "p90_days": q(0.9), "max_days": ds[-1],
+            "slowest": [{"permit": r.get(ident), "days": days(r.get(start, ""), r.get(end, "")),
+                         "address": addr(r), "description": (r.get("work_description") or r.get("description") or "")[:160]}
+                        for r in slow]}
+
+
+def addr(r):
+    if "street_name" in r and "street_direction" in r:
+        return f'{r.get("street_number","")} {r.get("street_direction","")} {r.get("street_name","")}'.strip()
+    return f'{r.get("street_number","")} {r.get("street_name","")} {r.get("street_suffix","")}'.strip()
+
+
+SINCE = "2019-01-01T00:00:00"
+CHI_QUERIES = {
+    "drive_thru": "permit_type='PERMIT - NEW CONSTRUCTION' AND (upper(work_description) like '%DRIVE%THRU%' OR upper(work_description) like '%DRIVE%THROUGH%')",
+    "warehouse": "permit_type='PERMIT - NEW CONSTRUCTION' AND upper(work_description) like '%WAREHOUSE%'",
+    "chain_retail": "permit_type='PERMIT - RENOVATION/ALTERATION' AND upper(work_description) like '%RETAIL%' AND upper(work_description) like '%INTERIOR%'",
+}
+SF_QUERIES = {
+    "chain_retail": "upper(description) like '%FORMULA RETAIL%'",
+    "warehouse": "upper(proposed_use) like '%WAREHOUSE%' AND upper(permit_type_definition) like '%NEW CONSTRUCTION%'",
+    "drive_thru": "upper(description) like '%DRIVE%THRU%' OR upper(description) like '%DRIVE%THROUGH%' OR upper(description) like '%DRIVE-UP%'",
+}
+
+
+def chi_zone(lat, lon):
+    rows = get(CHI_ZONES, {"$select": "zone_class,pd_num,pedstreet_", "$where": f"intersects(the_geom,'POINT ({lon} {lat})')", "$limit": 2})
+    return rows[0] if rows else None
+
+
+def sf_zone(lat, lon):
+    rows = get(SF_ZONES, {"$select": "zoning_sim,districtna,url", "$where": f"intersects(the_geom,'POINT ({lon} {lat})')", "$limit": 2})
+    return rows[0] if rows else None
+
+
+def main():
+    timelines, backtest, samples = {"chicago": {}, "sf": {}}, {"chicago": {}, "sf": {}}, {}
+    for use, where in CHI_QUERIES.items():
+        rows = get(CHI_PERMITS, {"$where": f"({where}) AND issue_date >= '{SINCE}'", "$limit": 5000, "$order": "issue_date DESC"})
+        LOG.append(f"chicago {use}: {len(rows)} rows; keys={sorted(rows[0].keys()) if rows else []}")
+        samples[f"chicago_{use}"] = rows[:2]
+        timelines["chicago"][use] = summarize(rows, "application_start_date", "issue_date", "permit_")
+        if use == "chain_retail":
+            continue
+        tally, cases = {}, []
+        for r in rows[:400]:
+            lat, lon = r.get("latitude"), r.get("longitude")
+            if not lat or not lon:
+                continue
+            z = chi_zone(lat, lon)
+            if not z:
+                continue
+            v = check("chicago", z.get("zone_class"), use, z.get("pedstreet_"))
+            st = v["status"]
+            tally[st] = tally.get(st, 0) + 1
+            cases.append({"permit": r.get("permit_"), "address": addr(r), "issued": r.get("issue_date", "")[:10],
+                          "zone": z.get("zone_class"), "pd": z.get("pd_num"), "pedstreet": z.get("pedstreet_"),
+                          "verdict": st, "section": v.get("section"), "why": v.get("why"),
+                          "description": (r.get("work_description") or "")[:200]})
+            time.sleep(0.15)
+        backtest["chicago"][use] = {"tally": tally, "cases": cases}
+    for use, where in SF_QUERIES.items():
+        rows = get(SF_PERMITS, {"$where": f"({where}) AND issued_date >= '{SINCE}'", "$limit": 5000, "$order": "issued_date DESC"})
+        LOG.append(f"sf {use}: {len(rows)} rows; keys={sorted(rows[0].keys()) if rows else []}")
+        samples[f"sf_{use}"] = rows[:2]
+        timelines["sf"][use] = summarize(rows, "filed_date", "issued_date", "permit_number")
+        tally, cases = {}, []
+        for r in rows[:400]:
+            loc = r.get("location") or {}
+            coords = loc.get("coordinates") if isinstance(loc, dict) else None
+            if not coords:
+                continue
+            lon, lat = coords
+            z = sf_zone(lat, lon)
+            if not z:
+                continue
+            v = check("sf", z.get("zoning_sim"), use)
+            st = v["status"]
+            tally[st] = tally.get(st, 0) + 1
+            cases.append({"permit": r.get("permit_number"), "address": addr(r), "issued": r.get("issued_date", "")[:10],
+                          "zone": z.get("zoning_sim"), "district": z.get("districtna"), "verdict": st,
+                          "section": v.get("section"), "why": v.get("why"),
+                          "description": (r.get("description") or "")[:200]})
+            time.sleep(0.15)
+        backtest["sf"][use] = {"tally": tally, "cases": cases}
+    stamp = dt.datetime.utcnow().strftime("%Y-%m-%d")
+    (OUT / "timelines.json").write_text(json.dumps({"pulled": stamp, "since": SINCE[:10], "cities": timelines}, indent=1))
+    (OUT / "backtest.json").write_text(json.dumps({"pulled": stamp, "cities": backtest}, indent=1))
+    (OUT / "pull_log.json").write_text(json.dumps({"log": LOG, "samples": samples}, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()

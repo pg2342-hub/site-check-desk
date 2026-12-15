@@ -1,0 +1,124 @@
+{
+  "version": "2026-12-15",
+  "uses": {
+    "drive_thru": "Drive-through coffee or quick-service restaurant",
+    "chain_retail": "Small-format chain retail store",
+    "warehouse": "Warehouse or last-mile distribution"
+  },
+  "cities": {
+    "chicago": {
+      "code_name": "Chicago Zoning Ordinance (Title 17), 2026 S-75",
+      "zoning_dataset": "data.cityofchicago.org dj47-wfun",
+      "verdict_words": {"P": "Allowed by right", "S": "Special use (hearing)", "X": "Not allowed"},
+      "groups": [
+        {
+          "match": "^(B1|B2|B3|C1|C2|C3)-",
+          "family": "Business and commercial districts",
+          "column_order": ["B1", "B2", "B3", "C1", "C2", "C3"],
+          "uses": {
+            "drive_thru": {"status": "S", "section": "17-3-0207 (Z)", "quote": "Drive-Through Facility: S S S S S S", "standard": "17-9-0106"},
+            "chain_retail": {"status": "P", "section": "17-3-0207 (PP)", "quote": "Retail Sales, General: P P P P P P"},
+            "warehouse": {
+              "by_prefix": {"B1": "X", "B2": "X", "B3": "X", "C1": "P", "C2": "P", "C3": "P"},
+              "section": "17-3-0207 (WW)",
+              "quote": "Warehousing, Wholesaling and Freight Movement: - - - P P P",
+              "standard": "17-9-0117"
+            }
+          },
+          "defs": [
+            {"section": "17-3-0202", "text": "P = permitted by right"},
+            {"section": "17-3-0203", "text": "S = special use, approved under 17-13-0900"},
+            {"section": "17-3-0204", "text": "A dash means the use is expressly prohibited"}
+          ]
+        },
+        {
+          "match": "^(M1|M2|M3)-",
+          "family": "Manufacturing districts",
+          "column_order": ["M1", "M2", "M3"],
+          "uses": {
+            "drive_thru": {"status": "S", "section": "17-5-0207 (P)", "quote": "Drive-Through Facility: S S S", "standard": "17-9-0106"},
+            "chain_retail": {"status": "P", "section": "17-5-0207 (BB)", "quote": "Retail Sales, General: P P P", "caveat": "The table adds a limit on accessory sales of goods produced on site (20% of on-site floor area). A stand-alone store is still P."},
+            "warehouse": {"status": "P", "section": "17-5-0207 (HH)", "quote": "Warehousing, Wholesaling and Freight Movement (except as more specifically regulated): P P P", "standard": "17-9-0117 and 17-9-0108.1"}
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "field": "pedstreet_",
+          "applies_to": ["drive_thru"],
+          "effect": "X",
+          "section": "17-3-0504-H",
+          "quote": "The following uses are expressly prohibited on lots abutting pedestrian streets: ... drive-through facilities",
+          "note": "The pedestrian street designation applies to every lot that abuts a pedestrian street (17-3-0503-C)."
+        }
+      ],
+      "expert": [
+        {"match": "^PD", "why": "Planned Development: uses are set by that PD's own ordinance, not the base table."},
+        {"match": "^(D|DX|DC|DR|DS)-", "why": "Downtown district (Chapter 17-4) with its own use table, not covered here yet."},
+        {"match": "^(RS|RT|RM)-", "why": "Residential district: none of these uses fits; rezoning question for a land-use attorney."},
+        {"match": "^PMD", "why": "Planned Manufacturing District: subarea rules differ."},
+        {"match": ".*", "why": "District not in the rule table yet."}
+      ]
+    },
+    "sf": {
+      "code_name": "San Francisco Planning Code, 2026 S-97",
+      "zoning_dataset": "data.sfgov.org 3i4a-hu95",
+      "verdict_words": {"P": "Allowed by right", "C": "Conditional use (hearing)", "X": "Not allowed"},
+      "groups": [
+        {
+          "match": "^NC-2$",
+          "family": "Small-scale neighborhood commercial (Sec. 711)",
+          "uses": {
+            "drive_thru": {"status": "X", "section": "711, Table 711", "quote": "Drive-up Facility: NP"},
+            "chain_retail": {"status": "C", "section": "711, Table 711; 703.4", "quote": "Formula Retail: C"},
+            "warehouse": {"status": "X", "section": "711, Table 711", "quote": "Non-Retail Sales and Service: NP NP NP"}
+          }
+        },
+        {
+          "match": "^NC-3$",
+          "family": "Moderate-scale neighborhood commercial (Sec. 712)",
+          "uses": {
+            "drive_thru": {"status": "X", "section": "712, Table 712", "quote": "Drive-up Facility: NP(2)", "caveat": "In the Third Street SUD part of NC-3, drive-up facilities for restaurants are C (Table 712 note 3)."},
+            "chain_retail": {"status": "C", "section": "712, Table 712; 703.4", "quote": "Formula Retail: C", "caveat": "On Geary Blvd between 14th and 28th Avenues, formula retail eating and drinking is NP (Table 712 note 5)."},
+            "warehouse": {"status": "X", "section": "712, Table 712", "quote": "Non-Retail Sales and Service: NP NP NP"}
+          }
+        },
+        {
+          "match": "^PDR-(1-B|1-D|1-G|2)$",
+          "family": "Production, distribution and repair (Sec. 210.3)",
+          "uses": {
+            "warehouse": {"status": "P", "section": "210.3, Table 210.3", "quote": "Storage, Wholesale: P(5) P P P", "caveat": "PDR-1-B carries table note 5."}
+          }
+        },
+        {
+          "match": "^C-3-S$",
+          "family": "Downtown support (Sec. 210.2)",
+          "uses": {
+            "warehouse": {"status": "P", "section": "210.2, Table 210.2", "quote": "Storage, Wholesale: NP NP NP NP P (only C-3-S)"}
+          }
+        },
+        {
+          "match": "^C-3-(O|O\\(SD\\)|R|G)$",
+          "family": "Downtown (Sec. 210.2)",
+          "uses": {
+            "warehouse": {"status": "X", "section": "210.2, Table 210.2", "quote": "Storage, Wholesale: NP NP NP NP P (only C-3-S)"}
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "applies_to": ["chain_retail"],
+          "district_family": "^NC",
+          "section": "703.4(b)",
+          "quote": "establishment of a Formula Retail use ... in any Neighborhood Commercial District ... shall require Conditional Use authorization",
+          "note": "Formula retail means 11 or more locations worldwide (Sec. 303.1)."
+        }
+      ],
+      "expert": [
+        {"match": "^RH|^RM|^RTO", "why": "Residential district: none of these uses fits."},
+        {"match": "^NCT|NCD|^NC-1$|^NC-S$", "why": "Neighborhood commercial district with its own table, not covered here yet."},
+        {"match": ".*", "why": "District or use not in the rule table yet."}
+      ]
+    }
+  }
+}
