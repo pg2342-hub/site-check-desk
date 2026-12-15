@@ -279,12 +279,12 @@ async function live(){
     fetch('https://data.cityofchicago.org/resource/v6kn-gc9b.json?$select=name&$where='+encodeURIComponent(pt)).then(r=>r.json())]);
    if(z[0]){zone=z[0].zone_class;ped=p.length>0}
   } else {
-   const z=await (await fetch('https://data.sfgov.org/resource/3i4a-hu95.json?$select=zoning_sim,districtna&$where='+encodeURIComponent(pt))).json();
+   const z=await (await fetch('https://data.sf.gov/resource/3i4a-hu95.json?$select=zoning_sim,districtna&$where='+encodeURIComponent(pt))).json();
    if(z[0]){zone=z[0].zoning_sim;name=z[0].districtna||''}
   }
   render({city,u:use,addr:g[0].display_name.split(',').slice(0,3).join(','),zone,name,ped,via:'Live lookup now'});
   setMsg('Done. Address from OpenStreetMap, district from the city zoning map.','ok');
- }catch(e){setMsg(e.message||'A lookup failed. The examples still work.','err')}
+ }catch(e){setMsg(/fetch/i.test(e.message||'')?'A city or map service did not answer. Try again in a minute; the examples still work.':(e.message||'A lookup failed. The examples still work.'),'err')}
  $('#go').disabled=false;
 }
 
