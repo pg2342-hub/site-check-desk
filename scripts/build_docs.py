@@ -27,10 +27,10 @@ dt, wh, fr = chi["drive_thru"], chi["warehouse"], sf["chain_retail"]
 n_dt, n_wh, n_fr = len(dt["cases"]), len(wh["cases"]), len(fr["cases"])
 x_dt = dt["tally"].get("X", 0)
 B["point"] = (
-    f"Every new drive-through Chicago permitted since 2019 that sits in a business, commercial or manufacturing district "
-    f"is in a district where the table says <b>special use</b> ({dt['tally'].get('S', 0)} of {n_dt}), and <b>{x_dt}</b> of them sit on a pedestrian street, "
-    f"where the code bans drive-throughs. In San Francisco, {fr['tally'].get('C', 0)} of {n_fr} permits that name formula retail are in "
-    f"neighborhood commercial districts, where the tool says conditional use."
+    f"<b>{dt['tally'].get('S', 0)} of the {n_dt}</b> new drive-throughs Chicago permitted since 2019 sit in districts where the table says "
+    f"special use, so each one needed a hearing, and <b>{x_dt}</b> sit on a pedestrian street, where the code bans them. The other "
+    f"{dt['tally'].get('EXPERT', 0)} are in Planned Developments and other districts the tool routes to an expert. In San Francisco, "
+    f"<b>{fr['tally'].get('C', 0)} of {n_fr}</b> permits that name formula retail are in neighborhood commercial districts, where the tool says conditional use."
 )
 B["note"] = (
     f"The surprise is warehouses: {wh['tally'].get('EXPERT', 0)} of {n_wh} new Chicago warehouses since 2019 are in Planned Developments "
@@ -41,11 +41,11 @@ B["note"] = (
 (DOCS / "data" / "backtest.json").write_text(json.dumps(B))
 
 
-def pick(city, use, cases, pred):
+def pick(city, use, cases, pred, label=None):
     for c in cases:
         if pred(c):
             return {"city": city, "u": use, "addr": c["address"].title(), "zone": c["zone"], "name": c.get("district") or "",
-                    "ped": bool(c.get("pedstreet")), "via": f"Permit {c['permit']}, issued {c['issued']}"}
+                    "ped": bool(c.get("pedstreet")), "via": f"Site of permit {c['permit']}" + (f" ({label})" if label else f", issued {c['issued']}")}
 
 
 ex = [
@@ -53,7 +53,7 @@ ex = [
     pick("chicago", "warehouse", wh["cases"], lambda c: c["zone"].startswith("M")),
     pick("chicago", "warehouse", wh["cases"], lambda c: c["zone"].startswith("PMD")),
     pick("sf", "chain_retail", fr["cases"], lambda c: c["zone"] == "NCD"),
-    pick("sf", "drive_thru", fr["cases"], lambda c: c["zone"] == "NC-3"),
+    pick("sf", "drive_thru", fr["cases"], lambda c: c["zone"] == "NC-3", "a formula retail permit"),
 ]
 extra = ROOT / "data" / "extra_examples.json"
 if extra.exists():

@@ -6,7 +6,7 @@
   "zone": "B3-1",
   "name": "",
   "ped": false,
-  "via": "Permit 101087047, issued 2026-11-24"
+  "via": "Site of permit 101087047, issued 2026-11-24"
  },
  {
   "city": "chicago",
@@ -15,7 +15,7 @@
   "zone": "M3-3",
   "name": "",
   "ped": false,
-  "via": "Permit 101078843, issued 2026-07-10"
+  "via": "Site of permit 101078843, issued 2026-07-10"
  },
  {
   "city": "chicago",
@@ -24,7 +24,7 @@
   "zone": "PMD 8",
   "name": "",
   "ped": false,
-  "via": "Permit 101074708, issued 2026-07-17"
+  "via": "Site of permit 101074708, issued 2026-07-17"
  },
  {
   "city": "sf",
@@ -33,7 +33,7 @@
   "zone": "NCD",
   "name": "MISSION BERNAL NEIGHBORHOOD COMMERCIAL DISTRICT",
   "ped": false,
-  "via": "Permit 202210214944, issued 2022-11-15"
+  "via": "Site of permit 202210214944, issued 2022-11-15"
  },
  {
   "city": "sf",
@@ -42,7 +42,7 @@
   "zone": "NC-3",
   "name": "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE",
   "ped": false,
-  "via": "Permit 202607024499, issued 2026-08-14"
+  "via": "Site of permit 202607024499 (a formula retail permit)"
  },
  {
   "city": "chicago",
