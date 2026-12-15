@@ -43,5 +43,14 @@
   "name": "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE",
   "ped": false,
   "via": "Permit 202607024499, issued 2026-08-14"
+ },
+ {
+  "city": "chicago",
+  "u": "drive_thru",
+  "addr": "1103 West Bryn Mawr Avenue",
+  "zone": "B3-5",
+  "name": "",
+  "ped": true,
+  "via": "City zoning map and pedestrian street layer"
  }
 ]

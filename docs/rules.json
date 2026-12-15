@@ -99,7 +99,7 @@
    ],
    "overlays": [
     {
-     "field": "pedstreet_",
+     "field": "pedestrian_street_layer",
      "applies_to": [
       "drive_thru"
      ],
