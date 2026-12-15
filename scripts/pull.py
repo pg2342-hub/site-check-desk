@@ -93,6 +93,24 @@ def sf_zone(lat, lon):
     return None
 
 
+def ped_example():
+    """One real lot on a Chicago pedestrian street, for the page's examples."""
+    from shapely.geometry import shape
+    fc = get(CHI_ZONES.replace(".json", ".geojson"), {"$where": "pedstreet_ IS NOT NULL AND zone_class like 'B3%'", "$limit": 5}) or {}
+    for f in fc.get("features", []):
+        pt = shape(f["geometry"]).representative_point()
+        r = get("https://nominatim.openstreetmap.org/reverse", {"format": "json", "lat": pt.y, "lon": pt.x, "zoom": 18})
+        a = (r or {}).get("address", {}) if isinstance(r, dict) else {}
+        if a.get("road"):
+            p = f["properties"]
+            LOG.append(f"ped example: {a} {p.get('zone_class')} {p.get('pedstreet_')}")
+            return [{"city": "chicago", "u": "drive_thru", "addr": f"{a.get('house_number', '')} {a['road']}".strip(),
+                     "zone": p.get("zone_class"), "name": "", "ped": True,
+                     "via": f"Zoning map lot on a pedestrian street ({p.get('pedstreet_')})"}]
+        time.sleep(1.2)
+    return None
+
+
 def main():
     LOG.append("pedstreet values: " + json.dumps(get(CHI_ZONES, {"$select": "pedstreet_,count(*)", "$group": "pedstreet_", "$limit": 50})))
     timelines, backtest, samples = {"chicago": {}, "sf": {}}, {"chicago": {}, "sf": {}}, {}
@@ -143,6 +161,9 @@ def main():
                           "section": v.get("section"), "why": v.get("why"),
                           "description": (r.get("description") or "")[:200]})
         backtest["sf"][use] = {"tally": tally, "cases": cases}
+    extra = ped_example()
+    if extra:
+        (OUT / "extra_examples.json").write_text(json.dumps(extra, indent=1))
     stamp = dt.datetime.utcnow().strftime("%Y-%m-%d")
     (OUT / "timelines.json").write_text(json.dumps({"pulled": stamp, "since": SINCE[:10], "cities": timelines}, indent=1))
     (OUT / "backtest.json").write_text(json.dumps({"pulled": stamp, "cities": backtest}, indent=1))
