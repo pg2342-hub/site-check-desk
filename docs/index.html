@@ -159,7 +159,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
-  <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. Nothing is synthetic; <span id="pulled"></span></p></div>
+  <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. Nothing is synthetic; <span id="pulled"></span></p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12 with requests and shapely.</p><pre>pip install requests shapely
 python scripts/pull.py
 python -m pytest</pre></div>
@@ -267,8 +267,10 @@ async function live(){
   let zone,name='',ped=false;
   const pt=`intersects(the_geom,'POINT (${lon} ${lat})')`;
   if(city==='chicago'){
-   const z=await (await fetch('https://data.cityofchicago.org/resource/dj47-wfun.json?$select=zone_class,pd_num,pedstreet_&$where='+encodeURIComponent(pt))).json();
-   if(z[0]){zone=z[0].zone_class;ped=isPed(z[0].pedstreet_)}
+   const [z,p]=await Promise.all([
+    fetch('https://data.cityofchicago.org/resource/dj47-wfun.json?$select=zone_class&$where='+encodeURIComponent(pt)).then(r=>r.json()),
+    fetch('https://data.cityofchicago.org/resource/v6kn-gc9b.json?$select=name&$where='+encodeURIComponent(pt)).then(r=>r.json())]);
+   if(z[0]){zone=z[0].zone_class;ped=p.length>0}
   } else {
    const z=await (await fetch('https://data.sfgov.org/resource/3i4a-hu95.json?$select=zoning_sim,districtna&$where='+encodeURIComponent(pt))).json();
    if(z[0]){zone=z[0].zoning_sim;name=z[0].districtna||''}
@@ -278,7 +280,6 @@ async function live(){
  }catch(e){setMsg(e.message||'A lookup failed. The examples still work.','err')}
  $('#go').disabled=false;
 }
-function isPed(v){return !!v&&!/^(N|NO|0|FALSE)$/i.test(String(v).trim())}
 
 async function boot(){
  [R,T,B,E]=await Promise.all(['rules.json','data/timelines.json','data/backtest.json','data/examples.json'].map(f=>fetch(f).then(r=>r.json())));

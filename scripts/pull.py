@@ -15,6 +15,7 @@ LOG = []
 
 CHI_PERMITS = "https://data.cityofchicago.org/resource/ydr8-5enu.json"
 CHI_ZONES = "https://data.cityofchicago.org/resource/dj47-wfun.json"
+CHI_PED = "https://data.cityofchicago.org/resource/v6kn-gc9b.json"  # pedestrian street overlay polygons
 SF_PERMITS = "https://data.sfgov.org/resource/i98e-djp9.json"
 SF_ZONES = "https://data.sfgov.org/resource/3i4a-hu95.json"
 
@@ -71,8 +72,13 @@ SF_QUERIES = {
 
 
 def chi_zone(lat, lon):
-    rows = get(CHI_ZONES, {"$select": "zone_class,pd_num,pedstreet_", "$where": f"intersects(the_geom,'POINT ({lon} {lat})')", "$limit": 2})
-    return rows[0] if rows else None
+    where = f"intersects(the_geom,'POINT ({lon} {lat})')"
+    rows = get(CHI_ZONES, {"$select": "zone_class,pd_num", "$where": where, "$limit": 2})
+    if not rows:
+        return None
+    ped = get(CHI_PED, {"$select": "name", "$where": where, "$limit": 1})
+    rows[0]["pedstreet_"] = ped[0]["name"] if ped else None
+    return rows[0]
 
 
 _SF_POLYS = None
@@ -96,23 +102,25 @@ def sf_zone(lat, lon):
 def ped_example():
     """One real lot on a Chicago pedestrian street, for the page's examples."""
     from shapely.geometry import shape
-    fc = get(CHI_ZONES.replace(".json", ".geojson"), {"$where": "pedstreet_ IS NOT NULL AND zone_class like 'B3%'", "$limit": 5}) or {}
+    fc = get(CHI_PED.replace(".json", ".geojson"), {"$limit": 40}) or {}
     for f in fc.get("features", []):
         pt = shape(f["geometry"]).representative_point()
+        z = chi_zone(pt.y, pt.x)
+        if not z or not str(z.get("zone_class", "")).startswith("B3"):
+            continue
         r = get("https://nominatim.openstreetmap.org/reverse", {"format": "json", "lat": pt.y, "lon": pt.x, "zoom": 18})
-        a = (r or {}).get("address", {}) if isinstance(r, dict) else {}
-        if a.get("road"):
-            p = f["properties"]
-            LOG.append(f"ped example: {a} {p.get('zone_class')} {p.get('pedstreet_')}")
-            return [{"city": "chicago", "u": "drive_thru", "addr": f"{a.get('house_number', '')} {a['road']}".strip(),
-                     "zone": p.get("zone_class"), "name": "", "ped": True,
-                     "via": f"Zoning map lot on a pedestrian street ({p.get('pedstreet_')})"}]
+        a = r.get("address", {}) if isinstance(r, dict) else {}
         time.sleep(1.2)
+        if a.get("road") and a.get("house_number"):
+            LOG.append(f"ped example: {a} {z}")
+            return [{"city": "chicago", "u": "drive_thru", "addr": f"{a['house_number']} {a['road']}",
+                     "zone": z.get("zone_class"), "name": "", "ped": True,
+                     "via": "City zoning map and pedestrian street layer"}]
     return None
 
 
 def main():
-    LOG.append("pedstreet values: " + json.dumps(get(CHI_ZONES, {"$select": "pedstreet_,count(*)", "$group": "pedstreet_", "$limit": 50})))
+    LOG.append("pedestrian street names: " + json.dumps(get(CHI_PED, {"$select": "name,count(*)", "$group": "name", "$limit": 50})))
     timelines, backtest, samples = {"chicago": {}, "sf": {}}, {"chicago": {}, "sf": {}}, {}
     for use, where in CHI_QUERIES.items():
         rows = get(CHI_PERMITS, {"$where": f"({where}) AND issue_date >= '{SINCE}'", "$limit": 5000, "$order": "issue_date DESC"})
