@@ -142,6 +142,8 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
   <details><summary>Every permit in the check</summary><div class="scroll"><table class="t" id="bttable"><thead><tr><th>City and use</th><th>Permit</th><th>Address</th><th>Zone</th><th>Call</th><th>Work description</th></tr></thead><tbody></tbody></table></div></details>
   </section>
 
+  <p class="note">See it as a product feature: <a href="prototype/">a clickable prototype of site check inside a rollout workspace</a>, where a team triages a list of candidate sites and expert answers become new rules.</p>
+
   <section id="how">
   <h2>How it works</h2>
   <div class="steps">
@@ -165,7 +167,7 @@ table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-al
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
+  <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="prototype/">Prototype: site check in a rollout workspace</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
   <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. Nothing is synthetic; <span id="pulled"></span></p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12 with requests and shapely.</p><pre>pip install requests shapely
 python scripts/pull.py

@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Check Desk: rollout prototype</title>
+<meta name="description" content="A clickable prototype of site check inside a permitting workspace: a rollout team drops in candidate sites, gets a triage board with the code cited, and sends the rest to an expert whose answer becomes a new rule.">
+<style>
+.head h1{margin:24px 0 12px}
+.head .lead{max-width:54em;margin:0}
+.app{margin-top:28px;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -32px rgb(27 26 23/.35)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 20px;border-bottom:1px solid var(--rule);background:#f7f7f5}
+.crumb{font:12.5px/1.4 var(--mono);color:var(--ink-2)}
+.crumb b{color:var(--ink);font-weight:500}
+.seg{display:flex;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:#fff}
+.seg button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 13.5px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.sum div{padding:14px 20px;border-right:1px solid var(--rule-soft)}
+.sum div:last-child{border-right:0}
+.sum b{display:block;font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+.sum span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.meter{height:8px;border-radius:999px;background:var(--rule-soft);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--green);transition:width .4s var(--ease)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:440px}
+.list{min-width:0;border-right:1px solid var(--rule)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font:500 12px/1.3 var(--sans);color:var(--ink-2);padding:10px 14px;border-bottom:1px solid var(--rule)}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:middle}
+table.t tr{cursor:pointer}
+table.t tbody tr:hover td{background:#fafaf8}
+table.t tr.sel td{background:var(--green-wash)}
+.n{font:12.5px var(--mono);color:var(--ink-2)}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--ink);white-space:nowrap}
+.s-P{background:var(--green-wash);border-color:var(--green-wash);color:var(--green)}
+.s-S,.s-C{border-style:dashed;border-width:1.5px}
+.s-X{background:var(--ink);color:var(--paper)}
+.s-EXPERT{border-width:1.5px}
+.s-NEW{background:#fff;border-color:var(--green);color:var(--green);border-width:1.5px}
+.pane{padding:18px 20px;min-width:0}
+.pane h2{all:unset;display:block;font:400 22px/1.2 var(--serif)}
+.pane .sub{font:12px/1.5 var(--mono);color:var(--ink-2);margin:4px 0 12px}
+.pane h3{all:unset;display:block;font:500 13.5px/1.3 var(--sans);margin:14px 0 6px}
+.quote{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:#f7f7f5;font:12.5px/1.55 var(--mono);overflow-wrap:anywhere}
+.pane ul{margin:0;padding-left:18px;font-size:13.5px}
+.pane li{margin:4px 0}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:#fff;font:500 13.5px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.form{border:1px solid var(--rule);border-radius:12px;padding:12px;margin-top:12px;background:#f7f7f5;font-size:13.5px}
+.form label{display:block;font-weight:500;margin:8px 0 4px}
+.form select,.form input{width:100%;min-height:34px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;font:13.5px var(--sans);background:#fff}
+.queue{border-top:1px solid var(--rule);padding:14px 20px;background:#f7f7f5}
+.queue h3{all:unset;display:block;font:500 13.5px/1.3 var(--sans);margin-bottom:8px}
+.qi{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--rule-soft)}
+.qi:first-of-type{border-top:0}
+.newrule{font:12px/1.5 var(--mono);color:var(--green)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;font-size:14px;transition:all .3s var(--ease);pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.notes div{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;background:#f7f7f5;font-size:14px}
+.notes h3{margin:0 0 6px;font:300 19px/1.2 var(--serif)}
+@media (max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:1px solid var(--rule)}.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:1fr}}
+@media (max-width:640px){.sum{grid-template-columns:1fr 1fr}.hide-m{display:none}table.t td,table.t th{padding:10px 10px}}
+@media (prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/site-check-desk">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+<div class="head">
+<h1>Site check in a rollout workspace</h1>
+<p class="lead">A clickable prototype of the feature the <a href="../">Site Check Desk</a> would become inside a permitting product. A rollout team drops in candidate sites, gets a board that says which ones open by right, which need a hearing, and which are out, with the code cited. The rest go to a permit expert, and the expert's answer becomes a new rule, so the next site in that district is answered without them. The sites are real addresses from city permit records and the calls come from the same rule table.</p>
+</div>
+
+<section class="app" aria-label="Prototype">
+ <div class="bar"><div class="crumb">Rollouts / <b id="pname"></b></div>
+  <div class="seg" id="prog" role="radiogroup" aria-label="Rollout program"></div></div>
+ <div class="sum" id="sum"></div>
+ <div class="body">
+  <div class="list"><div style="overflow-x:auto"><table class="t" id="tbl"><thead><tr><th>Site</th><th class="hide-m">Zone</th><th>Call</th><th class="hide-m">Typical wait</th></tr></thead><tbody></tbody></table></div>
+   <div class="queue"><h3 id="qh">Expert queue</h3><div id="queue"></div></div></div>
+  <div class="pane" id="pane" aria-live="polite"></div>
+ </div>
+</section>
+
+<div class="notes">
+ <div><h3>Ranked by what opens first</h3>By right before hearing, hearing before expert, and not-allowed sites drop to the bottom with the reason, so a site selection call starts from the shortlist.</div>
+ <div><h3>Expert answers become rules</h3>Answer a queued site and the rule is saved as a draft for that district and use. Every later site in the same Planned Development or district is answered from it, pending review.</div>
+ <div><h3>What the meter tracks</h3>The share of sites answered without an expert. It is the number a team would watch: each saved expert answer should move it up for the next rollout.</div>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const WORD={P:'BY RIGHT',S:'HEARING',C:'HEARING',X:'NOT ALLOWED',EXPERT:'EXPERT',NEW:'EXPERT RULE'};
+const LONG={P:'Opens with a building permit',S:'Special use: Zoning Board of Appeals hearing first',C:'Conditional use: Planning Commission hearing first',X:'Not allowed at this site',EXPERT:'Needs a permit expert'};
+const ORDER={P:0,NEW:1,S:2,C:2,EXPERT:3,X:4};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let P=[],cur=0,sel=0;const learned={};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function status(s,p){const k=p.city+'|'+p.use+'|'+s.zone;return s.status==='EXPERT'&&learned[k]?'NEW':s.status}
+function draw(){
+ const p=P[cur];document.getElementById('pname').textContent=p.name;
+ const sites=p.sites.map((s,i)=>({...s,i,st:status(s,p)})).sort((a,b)=>ORDER[a.st]-ORDER[b.st]);
+ const c=k=>sites.filter(s=>k.includes(s.st)).length;const answered=sites.length-c(['EXPERT']);
+ document.getElementById('sum').innerHTML=`<div><b>${answered} of ${sites.length}</b><span>answered without an expert</span><div class="meter"><i style="width:${100*answered/sites.length}%"></i></div></div><div><b>${c(['P','NEW'])}</b><span>open by right or by expert rule</span></div><div><b>${c(['S','C'])}</b><span>need a hearing first</span></div><div><b>${c(['X'])}</b><span>not allowed</span></div><div><b>${Math.round(p.timeline.median_days)} d</b><span>median permit wait, ${p.timeline.n} similar permits</span></div>`;
+ document.querySelector('#tbl tbody').innerHTML=sites.map(s=>`<tr data-i="${s.i}" class="${s.i===sel?'sel':''}" tabindex="0"><td>${esc(s.addr)}${s.ped?'<div class="n">pedestrian street</div>':''}</td><td class="n hide-m">${esc(s.zone)}</td><td><span class="badge s-${s.st}">${WORD[s.st]}</span></td><td class="n hide-m">${s.st==='X'?'n/a':s.st==='S'||s.st==='C'?'hearing + '+Math.round(p.timeline.median_days)+' d':Math.round(p.timeline.median_days)+' d'}</td></tr>`).join('');
+ document.querySelectorAll('#tbl tbody tr').forEach(r=>{const go=()=>{sel=+r.dataset.i;draw()};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+ const q=sites.filter(s=>s.st==='EXPERT');
+ document.getElementById('qh').textContent=`Expert queue (${q.length})`;
+ document.getElementById('queue').innerHTML=q.length?q.map(s=>`<div class="qi"><span>${esc(s.addr)}</span><span class="n">${esc(s.zone)}</span></div>`).join(''):'<div class="qi"><span>Empty. Every site in this rollout has an answer.</span></div>';
+ pane();
+}
+function pane(){
+ const p=P[cur],s=p.sites[sel],st=status(s,p),k=p.city+'|'+p.use+'|'+s.zone;
+ let h=`<h2>${esc(s.addr)}</h2><div class="sub">${p.city==='sf'?'San Francisco':'Chicago'} · ${esc(s.zone)}${s.name?' · '+esc(s.name):''}</div><span class="badge s-${st}">${WORD[st]}</span> <span style="font-size:13.5px;color:var(--ink-2)">${esc(st==='NEW'?'Answered from an expert rule (pending review)':LONG[st])}</span>`;
+ if(st==='NEW'){const L=learned[k];h+=`<h3>Expert rule</h3><div class="quote">${esc(L.zone)} · ${esc(L.call)}<br>${esc(L.cite)}</div><p class="newrule">Saved by ${esc(L.who)}. Applies to every ${p.use==='warehouse'?'depot':'site'} in ${esc(L.zone)} until reviewed.</p>`}
+ else if(s.quote) h+=`<h3>The rule</h3><div class="quote">${esc(s.quote)}<br>${esc(s.section)}</div>`;
+ const li=[];
+ if(st==='S') li.push('Zoning Board of Appeals special use hearing (17-13-0900) before the building permit.');
+ if(st==='C') li.push('Planning Commission conditional use hearing with neighborhood notice (Sec. 303.1(g)).');
+ if(st==='EXPERT') li.push(s.why);
+ (s.flags||[]).forEach(f=>li.push(f));
+ if(st!=='X') li.push(`Half of ${p.timeline.n} similar permits took over ${Math.round(p.timeline.median_days)} days; 1 in 10 took over ${p.timeline.p90_days} days.`);
+ if(li.length) h+=`<h3>What would slow it down</h3><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(st==='EXPERT') h+=`<div class="form" id="f"><b>Answer as the permit expert</b>
+  <label for="fcall">Call for ${esc(s.zone)}</label><select id="fcall"><option value="">Choose</option><option>Allowed by right</option><option>Needs a hearing</option><option>Not allowed</option></select>
+  <label for="fcite">Ordinance or section you read</label><input id="fcite" placeholder="e.g. PD ${esc(s.zone.replace(/\D/g,'')||'')} ordinance, use table">
+  <div class="act"><button class="btn primary" id="fsave" type="button">Save answer as a rule</button></div></div>`;
+ else h+=`<div class="act"><button class="btn" type="button" onclick="toast('In the product this opens the full site memo to share with the real estate team.')">Open site memo</button>${st==='S'||st==='C'?`<button class="btn" type="button" onclick="toast('In the product this starts the hearing application checklist for this site.')">Start hearing checklist</button>`:''}</div>`;
+ document.getElementById('pane').innerHTML=h;
+ const fs=document.getElementById('fsave');
+ if(fs) fs.onclick=()=>{const call=document.getElementById('fcall').value,cite=document.getElementById('fcite').value.trim();
+  if(!call||!cite){toast('Pick a call and name the section you read, so the rule can be reviewed.');return}
+  learned[k]={zone:s.zone,call,cite,who:'permit expert'};
+  const more=P.flatMap(pp=>pp.city===p.city&&pp.use===p.use?pp.sites.filter(x=>x.zone===s.zone):[]).length;
+  toast(`Saved. ${s.zone} is now answered for ${more} site${more>1?'s':''} in this rollout and for every future one.`);draw()};
+}
+fetch('../data/programs.json').then(r=>r.json()).then(d=>{P=d;
+ const seg=document.getElementById('prog');
+ P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(i===0));b.textContent=p.name;b.onclick=()=>{cur=i;sel=0;[...seg.children].forEach((x,j)=>x.setAttribute('aria-checked',String(j===i)));draw()};seg.appendChild(b)});
+ draw()});
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/site-check-desk">github.com/pg2342-hub/site-check-desk</a></footer><!-- /demo-chrome -->
+</body></html>
