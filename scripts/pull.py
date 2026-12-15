@@ -45,7 +45,7 @@ def summarize(rows, start, end, ident):
         return {"n": 0}
     q = lambda p: ds[min(len(ds) - 1, int(p * len(ds)))]
     slow = sorted(rows, key=lambda r: -(days(r.get(start, ""), r.get(end, "")) or -1))[:3]
-    return {"n": len(ds), "median_days": statistics.median(ds), "p25_days": q(0.25), "p75_days": q(0.75),
+    return {"n": len(ds), "all_days": ds, "median_days": statistics.median(ds), "p25_days": q(0.25), "p75_days": q(0.75),
             "p90_days": q(0.9), "max_days": ds[-1],
             "slowest": [{"permit": r.get(ident), "days": days(r.get(start, ""), r.get(end, "")),
                          "address": addr(r), "description": (r.get("work_description") or r.get("description") or "")[:160]}
