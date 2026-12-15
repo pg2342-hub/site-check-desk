@@ -1427,8 +1427,8 @@
   "sf": {
    "chain_retail": {
     "tally": {
-     "EXPERT": 25,
-     "C": 6
+     "C": 17,
+     "EXPERT": 3
     },
     "cases": [
      {
@@ -1437,9 +1437,9 @@
       "issued": "2026-11-20",
       "zone": "NC-1",
       "district": "NEIGHBORHOOD COMMERCIAL, CLUSTER",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "change of use from office to (tutoring center) after school program ref to bpa: 202510076895. (no formula retail, no child care) new toilet room"
      },
      {
@@ -1459,43 +1459,10 @@
       "issued": "2025-12-22",
       "zone": "NC-S",
       "district": "NEIGHBORHOOD COMMERCIAL, SHOPPING CENTER",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "formula retail ground floor tenant improvement - exercise use. interior work including new non-bearing partitions, finishes, ceilings, lighting, mep. exterior signage under separate permit."
-     },
-     {
-      "permit": "202507020072",
-      "address": "3998 18th St",
-      "issued": "2025-07-25",
-      "zone": "NCD",
-      "district": "CASTRO STREET NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "tenant improvement for a non formula retail limited frd, high gloss paint, new sinks, handwashing and 3 cap sink, new cabinetry, new floor, demolish existing walk in freezer reopening 3 existing windo"
-     },
-     {
-      "permit": "202506269597",
-      "address": "3108 Fillmore St",
-      "issued": "2025-07-01",
-      "zone": "NCD",
-      "district": "UNION STREET NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "unit c; tenant improvement for non formula retail limited restaurant. frp, high glass paint, new sinks, handwashing and 3 comp sink. new mop sink. new cabinetry. sealed and polished concrete floor"
-     },
-     {
-      "permit": "202505075972",
-      "address": "3751 24th St",
-      "issued": "2025-05-16",
-      "zone": "NCD",
-      "district": "24TH STREET- NOE VALLEY NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "g/f tenant improvement - tile (cove), drywall, frp, paint, shelving/cabinetry. change of use to non-formula retail (limited restaurant)"
      },
      {
       "permit": "202404240658",
@@ -1503,9 +1470,9 @@
       "issued": "2024-05-20",
       "zone": "NCT",
       "district": "UPPER MARKET NEIGHBORHOOD COMMERCIAL TRANSIT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "formula retail ground floor tenant improvement- exercise room, interior work includes new non-bearing partitions, doors, finishes, ceilings, lighting, mep & floor infill. exterior work includes replac"
      },
      {
@@ -1514,9 +1481,9 @@
       "issued": "2024-04-22",
       "zone": "NC-S",
       "district": "NEIGHBORHOOD COMMERCIAL, SHOPPING CENTER",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "permit to document formula retail use planning commission motion # m21404. no change of use or occupancy from original approved retail use under bpa# 201102110124. no construction."
      },
      {
@@ -1531,25 +1498,14 @@
       "description": "barrier removal permit. upgrading entry doors with an automatic door opener. upgrading the counter to an accessible counter. permit is to qualify the metro pcs by t-mobile formula retail business at t"
      },
      {
-      "permit": "202303314781",
-      "address": "2066 Chestnut St",
-      "issued": "2023-04-14",
-      "zone": "NC-2",
-      "district": "NEIGHBORHOOD COMMERCIAL, SMALL SCALE",
-      "verdict": "C",
-      "section": "711, Table 711; 703.4",
-      "why": null,
-      "description": "tenant improvement of (e) building proposed work includes installation of new non-load bearing partitions, fixtures, finishes, mep, storefront work. establish a formula retail use. change of use from "
-     },
-     {
       "permit": "202210214944",
       "address": "3550 Mission St",
       "issued": "2022-11-15",
       "zone": "NCD",
       "district": "MISSION BERNAL NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "(1) electric wall sign, propose formula retail sign to brand the convenience store to a \"loop\" convenience story."
      },
      {
@@ -1558,21 +1514,10 @@
       "issued": "2022-10-21",
       "zone": "NCD",
       "district": "INNER CLEMENT STREET NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "change of use from existing limited restaurant to full service restaurant. no chg to occupant load. no chg to occupancy type. no construction per this application. not a formula retail use."
-     },
-     {
-      "permit": "202208170680",
-      "address": "203 Carl St",
-      "issued": "2022-09-09",
-      "zone": "RTO-C",
-      "district": "RESIDENTIAL TRANSIT ORIENTED DISTRICT - C",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "change of use from grocery to non formula retail. no work required"
      },
      {
       "permit": "202202248589",
@@ -1584,17 +1529,6 @@
       "section": null,
       "why": "District or use not in the rule table yet.",
       "description": "change of use. t.i. to institute retail general grocery use (formula retail): replace main entrance doors, metal stud framing interior finishes, toilet rm fixtures and finishes, office and break room,"
-     },
-     {
-      "permit": "202202258797",
-      "address": "1013 Stanyan St",
-      "issued": "2022-03-31",
-      "zone": "RTO-C",
-      "district": "RESIDENTIAL TRANSIT ORIENTED DISTRICT - C",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "change of use- change from grocery store to non-formula retail (eco-market and bulk refillery) - no work, no construction."
      },
      {
       "permit": "202201186133",
@@ -1613,32 +1547,10 @@
       "issued": "2021-10-18",
       "zone": "NCD",
       "district": "JAPANTOWN NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "space 367: ti inside shopping center, to establish a formula retail use d.b.a.\"yi-fang taiwan fruit tea\".taiwanese style fresh fruit tea shop. proposed t.i. includes new lighting system, switches, ele"
-     },
-     {
-      "permit": "202105069920",
-      "address": "4193 24th St",
-      "issued": "2021-08-17",
-      "zone": "NCD",
-      "district": "24TH STREET- NOE VALLEY NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "tenant improvement: non-structural t.i. of (e) commercial space & new ada restroom. bicycle shop changed to medical services/optometry. not a formula retail"
-     },
-     {
-      "permit": "202010066008",
-      "address": "3384 Sacramento St",
-      "issued": "2021-03-01",
-      "zone": "NCD",
-      "district": "SACRAMENTO STREET NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "t/i:new non-formula retail, new non-structural partitions, remodel emplyee only kitchenette, minor accessibility upgrades per d.a. checklest. electrical/mechanical and sprinkler work under sep permit."
      },
      {
       "permit": "202009083703",
@@ -1646,9 +1558,9 @@
       "issued": "2020-11-19",
       "zone": "NCD",
       "district": "24TH STREET- NOE VALLEY NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "tenant improvement for formula retail children's instructional service. no structural work, no changes to facade. demolition and replacement of existing finishes and partitions. ada upgrades at entry "
      },
      {
@@ -1657,9 +1569,9 @@
       "issued": "2020-09-17",
       "zone": "NCD",
       "district": "INNER SUNSET NEIGHBORHOOD COMMERCIAL",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "alterations/remodel (e) tea shop. formula retail use d.b.a. yi fang taiwan fruit tea."
      },
      {
@@ -1690,9 +1602,9 @@
       "issued": "2020-03-12",
       "zone": "NCT",
       "district": "FILLMORE STREET NEIGHBORHOOD COMMERCIAL TRANSIT DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "t.i. for a new 10155 fitness studio to include interior walls, ceilings,restrooms, showers, and assoc. mech, elect, plumbing and to establish a formula retail use d.b.a. orange theory fitness"
      },
      {
@@ -1701,9 +1613,9 @@
       "issued": "2020-03-04",
       "zone": "NCD",
       "district": "GEARY BOULEVARD NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "install millwork sales floor fixtures. install vinyl flooring on sales area maher not req. establish a formula retail use d.b.a. t-mobile."
      },
      {
@@ -1712,9 +1624,9 @@
       "issued": "2020-02-18",
       "zone": "NCD",
       "district": "LAKESIDE VILLAGE NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
+      "verdict": "C",
+      "section": "703.4(b); 303.1(e)",
+      "why": null,
       "description": "t.i. of (e) office to become a formula retail after school math learning center no change of use, exterior facade, and area"
      },
      {
@@ -1729,48 +1641,15 @@
       "description": "change of use for building code purpose only from retail to learning center. establish a formula retail use characteristic to (e) vacant retail store. no tenant improvement. no changes (e) facade. sig"
      },
      {
-      "permit": "201803214272",
-      "address": "1000 Cortland Av",
-      "issued": "2019-08-30",
-      "zone": "NCD",
-      "district": "CORTLAND AVENUE NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "change of use from hair salon to a full service restaurant - not formula retail. interior walls, kitchen equipment, sushi counter and fully complliant ada restroom construction."
-     },
-     {
-      "permit": "201805038117",
-      "address": "6439 California St",
-      "issued": "2019-02-28",
-      "zone": "RTO-C",
-      "district": "RESIDENTIAL TRANSIT ORIENTED DISTRICT - C",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "change of use from limited use coffee shop/retail to non-formula retail restaurant at ground fl. interior remodel: new upgraded kitchen, new ada bathroom, relocate/new rear windows/doors."
-     },
-     {
       "permit": "201810233921",
       "address": "3407 California St",
       "issued": "2019-02-26",
       "zone": "NC-S",
       "district": "NEIGHBORHOOD COMMERCIAL, SHOPPING CENTER",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "storefront, interior walls, partitons, wall fixtures, flooring ceiling, light fixtures, partial mep. note: to establish a formula retail use sephora studio. signage under separate permits."
-     },
-     {
-      "permit": "201901099876",
-      "address": "3301 Fillmore St",
-      "issued": "2019-01-11",
-      "zone": "NC-3",
-      "district": "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE",
       "verdict": "C",
-      "section": "712, Table 712; 703.4",
+      "section": "703.4(b); 303.1(e)",
       "why": null,
-      "description": "commercial ti - non formula retail,existing hvac system to remain"
+      "description": "storefront, interior walls, partitons, wall fixtures, flooring ceiling, light fixtures, partial mep. note: to establish a formula retail use sephora studio. signage under separate permits."
      }
     ]
    },
@@ -1845,123 +1724,6 @@
       "section": null,
       "why": "District or use not in the rule table yet.",
       "description": "to erect a type 3-b, 1 story warehouse."
-     }
-    ]
-   },
-   "drive_thru": {
-    "tally": {
-     "EXPERT": 10
-    },
-    "cases": [
-     {
-      "permit": "202505297456",
-      "address": "614 Elizabeth St",
-      "issued": "2026-02-03",
-      "zone": "RH-2",
-      "district": "RESIDENTIAL- HOUSE, TWO FAMILY",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "revision to pa# 202408269419, 1/f- new driveway and new garage door. 4/f- upgrades include a new bathroom, new bedroom, new playroom and a new stair from level 3 to 4. and new penthouse to allow for c"
-     },
-     {
-      "permit": "202505297456",
-      "address": "614 Elizabeth St",
-      "issued": "2026-02-03",
-      "zone": "RH-2",
-      "district": "RESIDENTIAL- HOUSE, TWO FAMILY",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "revision to pa# 202408269419, 1/f- new driveway and new garage door. 4/f- upgrades include a new bathroom, new bedroom, new playroom and a new stair from level 3 to 4. and new penthouse to allow for c"
-     },
-     {
-      "permit": "202510076882",
-      "address": "1200 Carroll Av",
-      "issued": "2025-10-08",
-      "zone": "P",
-      "district": "PUBLIC",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "District or use not in the rule table yet.",
-      "description": "install 1 test pile 30'for tension test.test piles are sacrificial, not in production locations.locations as directed by geotechnical engineer.indicator piles to be driven from (e) grade through (e) p"
-     },
-     {
-      "permit": "202302152019",
-      "address": "120 Commonwealth Av",
-      "issued": "2023-03-14",
-      "zone": "RH-1(D)",
-      "district": "RESIDENTIAL- HOUSE, ONE FAMILY- DETACHED",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "remodel and minor rear infill of (e) sfd. (n) windows & skylights, rear infill of < 12' in ht below (e) 2nd fl to accomodate (n) mud room; (n) ext'r steps & front porch (side) at (e) driveway & front "
-     },
-     {
-      "permit": "202104219009",
-      "address": "1013 Guerrero St",
-      "issued": "2022-10-05",
-      "zone": "RH-3",
-      "district": "RESIDENTIAL- HOUSE, THREE FAMILY",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "interior remodel. remove (e) non-conforming shed addition. new driveway curb cut & garage. curb cut. new and/or replace doors, windows & skylights throughout. partial lower floor excavation & basement"
-     },
-     {
-      "permit": "201912189884",
-      "address": "127 Collingwood St",
-      "issued": "2022-02-23",
-      "zone": "RH-3",
-      "district": "RESIDENTIAL- HOUSE, THREE FAMILY",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "enclosing (e) driveway area as ground flr reception and hallway. converting unused garage into program space with accessible route through rear yard."
-     },
-     {
-      "permit": "202002215118",
-      "address": "302 Potrero Av",
-      "issued": "2020-12-16",
-      "zone": "UMU",
-      "district": "URBAN MIXED USE",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "District or use not in the rule table yet.",
-      "description": "replace (e) drive-thru menuboard. reuse (e) concrete pedestal & electrical ckts. install l/v cat6e & 1in conduit."
-     },
-     {
-      "permit": "201803284792",
-      "address": "16 Seacliff Av",
-      "issued": "2020-12-01",
-      "zone": "RH-1(D)",
-      "district": "RESIDENTIAL- HOUSE, ONE FAMILY- DETACHED",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Residential district: none of these uses fits.",
-      "description": "horiz rear addition and side add'n/infill @ 3-story single fam bldg. (n) flat raised roof @ portion of 3rd flr. (n) driveway & curb cut to access (n) 1st flr garage from seacliff ave. interior remodel"
-     },
-     {
-      "permit": "201901241115",
-      "address": "2675 Geary Bl",
-      "issued": "2019-02-08",
-      "zone": "C-2",
-      "district": "COMMUNITY BUSINESS",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "District or use not in the rule table yet.",
-      "description": "installation of (4) post and panel signs, striping of (4) parking stalls for drive-up use. there wiill be no modification of use for parking lot a (see attached site plan) nor revised parking structur"
-     },
-     {
-      "permit": "201709188842",
-      "address": "4285 Mission St",
-      "issued": "2019-01-22",
-      "zone": "NCD",
-      "district": "EXCELSIOR OUTER MISSION STREET NEIGHBORHOOD COMMERCIAL DISTRICT",
-      "verdict": "EXPERT",
-      "section": null,
-      "why": "Neighborhood commercial district with its own table, not covered here yet.",
-      "description": "interior renovation of dining area for extg kfc restaurant. the kitchen & drive through areas will remain in operation during remodeling process. exterior image upgrade will consist of new exterior br"
      }
     ]
    }

@@ -90,9 +90,9 @@
   },
   "sf": {
    "chain_retail": {
-    "n": 30,
-    "median_days": 51.0,
-    "p25_days": 24,
+    "n": 19,
+    "median_days": 55,
+    "p25_days": 39,
     "p75_days": 125,
     "p90_days": 435,
     "max_days": 601,
@@ -104,16 +104,16 @@
       "description": "install millwork sales floor fixtures. install vinyl flooring on sales area maher not req. establish a formula retail use d.b.a. t-mobile."
      },
      {
-      "permit": "201803214272",
-      "days": 527,
-      "address": "1000 Cortland Av",
-      "description": "change of use from hair salon to a full service restaurant - not formula retail. interior walls, kitchen equipment, sushi counter and fully complliant ada restr"
-     },
-     {
       "permit": "201907095386",
       "days": 435,
       "address": "645 Irving St",
       "description": "alterations/remodel (e) tea shop. formula retail use d.b.a. yi fang taiwan fruit tea."
+     },
+     {
+      "permit": "202202248589",
+      "days": 168,
+      "address": "3801 03rd St",
+      "description": "change of use. t.i. to institute retail general grocery use (formula retail): replace main entrance doors, metal stud framing interior finishes, toilet rm fixtu"
      }
     ]
    },
@@ -142,34 +142,6 @@
       "days": 580,
       "address": "2285 Jerrold Av",
       "description": "erect 6 stories commerical and self storage building"
-     }
-    ]
-   },
-   "drive_thru": {
-    "n": 10,
-    "median_days": 251.5,
-    "p25_days": 27,
-    "p75_days": 532,
-    "p90_days": 978,
-    "max_days": 978,
-    "slowest": [
-     {
-      "permit": "201803284792",
-      "days": 978,
-      "address": "16 Seacliff Av",
-      "description": "horiz rear addition and side add'n/infill @ 3-story single fam bldg. (n) flat raised roof @ portion of 3rd flr. (n) driveway & curb cut to access (n) 1st flr ga"
-     },
-     {
-      "permit": "201912189884",
-      "days": 797,
-      "address": "127 Collingwood St",
-      "description": "enclosing (e) driveway area as ground flr reception and hallway. converting unused garage into program space with accessible route through rear yard."
-     },
-     {
-      "permit": "202104219009",
-      "days": 532,
-      "address": "1013 Guerrero St",
-      "description": "interior remodel. remove (e) non-conforming shed addition. new driveway curb cut & garage. curb cut. new and/or replace doors, windows & skylights throughout. p"
      }
     ]
    }
