@@ -1,5 +1,5 @@
 """Copy the rule table and pulled data into docs/ and write the page's examples and backtest summary."""
-import json, shutil, sys, pathlib
+import json, re, shutil, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from site_check import check
 
@@ -44,7 +44,7 @@ B["note"] = (
 def pick(city, use, cases, pred, label=None):
     for c in cases:
         if pred(c):
-            return {"city": city, "u": use, "addr": c["address"].title(), "zone": c["zone"], "name": c.get("district") or "",
+            return {"city": city, "u": use, "addr": re.sub(r"(\d)(St|Nd|Rd|Th)\b", lambda m: m.group(1) + m.group(2).lower(), c["address"].title()), "zone": c["zone"], "name": c.get("district") or "",
                     "ped": bool(c.get("pedstreet")), "via": f"Site of permit {c['permit']}" + (f" ({label})" if label else f", issued {c['issued']}")}
 
 
