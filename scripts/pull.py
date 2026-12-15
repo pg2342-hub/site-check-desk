@@ -19,7 +19,7 @@ SF_PERMITS = "https://data.sfgov.org/resource/i98e-djp9.json"
 SF_ZONES = "https://data.sfgov.org/resource/3i4a-hu95.json"
 
 
-def get(url, params, tries=4):
+def get(url, params, tries=5):
     for i in range(tries):
         try:
             r = S.get(url, params=params, timeout=90)
@@ -28,7 +28,7 @@ def get(url, params, tries=4):
             LOG.append(f"{r.status_code} {url} {params} {r.text[:300]}")
         except Exception as e:  # network hiccup
             LOG.append(f"ERR {url} {e}")
-        time.sleep(2 * (i + 1))
+        time.sleep(5 * (i + 1))
     return []
 
 
@@ -65,9 +65,8 @@ CHI_QUERIES = {
     "chain_retail": "permit_type='PERMIT - RENOVATION/ALTERATION' AND upper(work_description) like '%RETAIL%' AND upper(work_description) like '%INTERIOR%'",
 }
 SF_QUERIES = {
-    "chain_retail": "upper(description) like '%FORMULA RETAIL%'",
+    "chain_retail": "upper(description) like '%FORMULA RETAIL%' AND NOT upper(description) like '%NON%FORMULA%' AND NOT upper(description) like '%NOT FORMULA%'",
     "warehouse": "upper(proposed_use) like '%WAREHOUSE%' AND upper(permit_type_definition) like '%NEW CONSTRUCTION%'",
-    "drive_thru": "upper(description) like '%DRIVE%THRU%' OR upper(description) like '%DRIVE%THROUGH%' OR upper(description) like '%DRIVE-UP%'",
 }
 
 
@@ -76,9 +75,22 @@ def chi_zone(lat, lon):
     return rows[0] if rows else None
 
 
+_SF_POLYS = None
+
+
 def sf_zone(lat, lon):
-    rows = get(SF_ZONES, {"$select": "zoning_sim,districtna,url", "$where": f"intersects(the_geom,'POINT ({lon} {lat})')", "$limit": 2})
-    return rows[0] if rows else None
+    """SF rate-limits point queries, so load the zoning map once and test points locally."""
+    global _SF_POLYS
+    from shapely.geometry import shape, Point
+    if _SF_POLYS is None:
+        feats = (get(SF_ZONES.replace(".json", ".geojson"), {"$limit": 50000}) or {}).get("features", [])
+        _SF_POLYS = [(shape(f["geometry"]), f["properties"]) for f in feats if f.get("geometry")]
+        LOG.append(f"sf zoning polygons: {len(_SF_POLYS)}")
+    pt = Point(float(lon), float(lat))
+    for geom, props in _SF_POLYS:
+        if geom.contains(pt):
+            return props
+    return None
 
 
 def main():
@@ -122,14 +134,13 @@ def main():
             z = sf_zone(lat, lon)
             if not z:
                 continue
-            v = check("sf", z.get("zoning_sim"), use)
+            v = check("sf", z.get("zoning_sim"), use, name=z.get("districtna"))
             st = v["status"]
             tally[st] = tally.get(st, 0) + 1
             cases.append({"permit": r.get("permit_number"), "address": addr(r), "issued": r.get("issued_date", "")[:10],
                           "zone": z.get("zoning_sim"), "district": z.get("districtna"), "verdict": st,
                           "section": v.get("section"), "why": v.get("why"),
                           "description": (r.get("description") or "")[:200]})
-            time.sleep(0.15)
         backtest["sf"][use] = {"tally": tally, "cases": cases}
     stamp = dt.datetime.utcnow().strftime("%Y-%m-%d")
     (OUT / "timelines.json").write_text(json.dumps({"pulled": stamp, "since": SINCE[:10], "cities": timelines}, indent=1))
