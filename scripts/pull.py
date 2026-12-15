@@ -94,6 +94,7 @@ def sf_zone(lat, lon):
 
 
 def main():
+    LOG.append("pedstreet values: " + json.dumps(get(CHI_ZONES, {"$select": "pedstreet_,count(*)", "$group": "pedstreet_", "$limit": 50})))
     timelines, backtest, samples = {"chicago": {}, "sf": {}}, {"chicago": {}, "sf": {}}, {}
     for use, where in CHI_QUERIES.items():
         rows = get(CHI_PERMITS, {"$where": f"({where}) AND issue_date >= '{SINCE}'", "$limit": 5000, "$order": "issue_date DESC"})
