@@ -40,3 +40,8 @@ def test_sf_drive_up_not_allowed_in_nc3():
 def test_unknown_district_is_never_answered():
     assert check("sf", "UMU", "warehouse")["status"] == "EXPERT"
     assert check("chicago", "DX-12", "chain_retail")["status"] == "EXPERT"
+
+
+def test_sf_map_name_for_hayes_gough_still_bans_chains():
+    # the zoning map labels Hayes-Gough NCT as "HAYES NCT"
+    assert check("sf", "NCT", "chain_retail", name="HAYES NCT")["status"] == "X"

@@ -262,13 +262,14 @@
    ],
    "name_rules": [
     {
-     "match": "HAYES-GOUGH|NORTH BEACH|CHINATOWN VISITOR|^RH|^RM",
+     "match": "^HAYES|HAYES-GOUGH|NORTH BEACH|CHINATOWN.?VISITOR|^RH|^RM",
      "uses": [
       "chain_retail"
      ],
      "status": "X",
      "section": "303.1(f)(1)",
-     "quote": "All Formula Retail Uses are not permitted in the following districts: RH Districts, RM Districts, Hayes-Gough NCT District, North Beach NCD, Chinatown Visitor Retail District"
+     "quote": "All Formula Retail Uses are not permitted in the following districts: RH Districts, RM Districts, Hayes-Gough NCT District, North Beach NCD, Chinatown Visitor Retail District",
+     "map_note": "The city zoning map names the Hayes-Gough NCT district 'HAYES NCT'."
     }
    ]
   }
