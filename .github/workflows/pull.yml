@@ -25,4 +25,4 @@ jobs:
           git add data docs
           git commit -m "Pull permit timelines and backtest" || echo "nothing to commit"
           git push
-          git fetch origin gh-pages && c=$(git commit-tree "$(git rev-parse HEAD:docs)" -p origin/gh-pages -m "Publish the demo page") && git push origin "$c:refs/heads/gh-pages" || echo "no gh-pages yet"
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages && c=$(git commit-tree "$(git rev-parse HEAD:docs)" -p origin/gh-pages -m "Publish the demo page") && git push origin "$c:refs/heads/gh-pages" || echo "no gh-pages yet"
