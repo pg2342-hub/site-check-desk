@@ -18,8 +18,8 @@
 .sum div:last-child{border-right:0}
 .sum b{display:block;font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
 .sum span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
-.meter{height:8px;border-radius:999px;background:var(--rule-soft);overflow:hidden;margin-top:8px}
-.meter i{display:block;height:100%;background:var(--green);transition:width .4s var(--ease)}
+.cov{height:8px;border-radius:999px;background:var(--rule-soft);overflow:hidden;margin-top:8px}
+.cov i{display:block;height:100%;background:var(--green);transition:width .4s var(--ease)}
 .body{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:440px}
 .list{min-width:0;border-right:1px solid var(--rule)}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
@@ -61,7 +61,7 @@ table.t tr.sel td{background:var(--green-wash)}
 .notes h3{margin:0 0 6px;font:300 19px/1.2 var(--serif)}
 @media (max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:1px solid var(--rule)}.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:1fr}}
 @media (max-width:640px){.sum{grid-template-columns:1fr 1fr}.hide-m{display:none}table.t td,table.t th{padding:10px 10px}}
-@media (prefers-reduced-motion:reduce){.meter i,.toast{transition:none}}
+@media (prefers-reduced-motion:reduce){.cov i,.toast{transition:none}}
 </style></head><body>
 <!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/site-check-desk">Code on GitHub</a></header><!-- /demo-chrome -->
 <main>
@@ -100,8 +100,8 @@ function draw(){
  const p=P[cur];document.getElementById('pname').textContent=p.name;
  const sites=p.sites.map((s,i)=>({...s,i,st:status(s,p)})).sort((a,b)=>ORDER[a.st]-ORDER[b.st]);
  const c=k=>sites.filter(s=>k.includes(s.st)).length;const answered=sites.length-c(['EXPERT']);
- document.getElementById('sum').innerHTML=`<div><b>${answered} of ${sites.length}</b><span>answered without an expert</span><div class="meter"><i style="width:${100*answered/sites.length}%"></i></div></div><div><b>${c(['P','NEW'])}</b><span>open by right or by expert rule</span></div><div><b>${c(['S','C'])}</b><span>need a hearing first</span></div><div><b>${c(['X'])}</b><span>not allowed</span></div><div><b>${Math.round(p.timeline.median_days)} d</b><span>median permit wait, ${p.timeline.n} similar permits</span></div>`;
- document.querySelector('#tbl tbody').innerHTML=sites.map(s=>`<tr data-i="${s.i}" class="${s.i===sel?'sel':''}" tabindex="0"><td>${esc(s.addr)}${s.ped?'<div class="n">pedestrian street</div>':''}</td><td class="n hide-m">${esc(s.zone)}</td><td><span class="badge s-${s.st}">${WORD[s.st]}</span></td><td class="n hide-m">${s.st==='X'?'n/a':s.st==='S'||s.st==='C'?'hearing + '+Math.round(p.timeline.median_days)+' d':Math.round(p.timeline.median_days)+' d'}</td></tr>`).join('');
+ document.getElementById('sum').innerHTML=`<div><b>${answered} of ${sites.length}</b><span>answered without an expert</span><div class="cov"><i style="width:${100*answered/sites.length}%"></i></div></div><div><b>${c(['P','NEW'])}</b><span>open by right or by expert rule</span></div><div><b>${c(['S','C'])}</b><span>need a hearing first</span></div><div><b>${c(['X'])}</b><span>not allowed</span></div><div><b>${Math.round(p.timeline.median_days)} d</b><span>median permit wait, ${p.timeline.n} similar permits</span></div>`;
+ document.querySelector('#tbl tbody').innerHTML=sites.map(s=>`<tr data-i="${s.i}" class="${s.i===sel?'sel':''}" tabindex="0"><td>${esc(s.addr)}${s.ped?'<div class="n">pedestrian street</div>':''}</td><td class="n hide-m">${esc(s.zone)}</td><td><span class="badge s-${s.st}">${WORD[s.st]}</span></td><td class="n hide-m">${s.st==='X'?'n/a':s.st==='EXPERT'?'after expert':s.st==='S'||s.st==='C'?'hearing + '+Math.round(p.timeline.median_days)+' d':Math.round(p.timeline.median_days)+' d'}</td></tr>`).join('');
  document.querySelectorAll('#tbl tbody tr').forEach(r=>{const go=()=>{sel=+r.dataset.i;draw()};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
  const q=sites.filter(s=>s.st==='EXPERT');
  document.getElementById('qh').textContent=`Expert queue (${q.length})`;
