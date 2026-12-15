@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Check Desk</title>
+<meta name="description" content="Type an address and a use. Get the zoning call with the code section quoted, what would slow it down, and how long similar permits actually took, in Chicago and San Francisco.">
+<style>
+.head h1{margin:24px 0 12px}
+.head .lead{max-width:52em;margin:0}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 24px;align-items:start;margin-top:28px}
+.compose{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:20px 22px}
+.compose label,.compose .lab{display:block;font:500 15px/1.3 var(--sans);margin:0 0 8px}
+.compose input{display:block;width:100%;min-height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:12px;font:16px/1.4 var(--sans);background:#fff;color:var(--ink)}
+.compose .lab{margin-top:18px}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0;background:#fff}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.act{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px}
+.go{background:var(--green);border:1px solid var(--green);color:#fff;min-height:46px;padding:0 26px;font:500 16px/1 var(--sans);border-radius:999px;cursor:pointer}
+.go:hover{background:var(--green-deep);border-color:var(--green-deep)}
+.go:disabled{opacity:.6;cursor:progress}
+.loadmsg{display:flex;align-items:flex-start;line-height:1.5;gap:8px;margin-top:12px;font-size:13.5px;color:var(--ink-2);min-height:20px}
+.loadmsg i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--ink-2);opacity:.45}
+.loadmsg.busy i{animation:pulse 1.2s var(--ease) infinite}
+.loadmsg.ok i{background:var(--green);opacity:1}
+.loadmsg.err i{background:var(--ink);opacity:1;border-radius:2px}
+@keyframes pulse{50%{opacity:.1}}
+.exlab{font:500 13px/1.3 var(--sans);margin:22px 0 8px;color:var(--ink)}
+.exlist{display:grid;gap:6px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;padding:6px 12px;font:400 14px/1.3 var(--sans);background:#fff;border:1px solid var(--rule);border-radius:12px;cursor:pointer;text-align:left;color:var(--ink)}
+.ex small{font:12px/1.2 var(--mono);color:var(--ink-2);white-space:nowrap}
+.ex[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ex[aria-pressed=true] small{color:rgb(244 242 236/.72)}
+.doc{border:1px solid var(--rule);border-radius:16px;background:#fff;box-shadow:0 1px 0 rgb(27 26 23/.04),0 24px 48px -32px rgb(27 26 23/.35);min-width:0;overflow:hidden}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;padding:22px 28px 16px;border-bottom:1px solid var(--rule)}
+.dhead>div{min-width:0}
+.doc h2{all:unset;display:block;font:400 26px/1.15 var(--serif)}
+.dsub{font:12.5px/1.5 var(--mono);color:var(--ink-2);margin-top:6px}
+.status{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font:500 12.5px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--ink);white-space:nowrap}
+.s-P{background:var(--green-wash);border-color:var(--green-wash);color:var(--green)}
+.s-S,.s-C{border-style:dashed;border-width:1.5px}
+.s-X{background:var(--ink);color:var(--paper)}
+.s-EXPERT{border-width:1.5px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0;padding:14px 28px;border-bottom:1px solid var(--rule);background:#f7f7f5}
+.meta div{min-width:0}.meta dt{font-size:12.5px;color:var(--ink-2)}.meta dd{margin:2px 0 0;font-size:14.5px;overflow-wrap:anywhere}
+.dpad{padding:6px 28px 24px}
+.dpad h3{all:unset;display:block;font:500 15px/1.35 var(--sans);margin:18px 0 8px}
+.quote{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#f7f7f5;font:13px/1.55 var(--mono);overflow-wrap:anywhere}
+.quote a{color:var(--ink)}
+.slow{list-style:none;margin:0;padding:0;font-size:14.5px}
+.slow li{padding:8px 0 8px 18px;border-top:1px solid var(--rule-soft);position:relative}
+.slow li:first-child{border-top:0}
+.slow li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:2px;border:1.5px solid var(--ink)}
+.slow li.hard::before{background:var(--ink)}
+.slow li.soft::before{border-color:var(--green);background:var(--green-wash)}
+.tl{margin-top:4px}
+.tl svg{display:block;width:100%;height:auto;overflow:visible}
+.tl svg text{font:11px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.tlcap{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.empty{padding:48px 28px;color:var(--ink-2)}
+.empty b{display:block;font:300 22px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.point{font-size:17px;max-width:40em}
+.bt{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden;margin-top:16px}
+.btrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 6em;gap:18px;align-items:center;padding:16px 22px}
+.btrow+.btrow{border-top:1px solid var(--rule-soft)}
+.btrow b{display:block;font:300 19px/1.2 var(--serif)}
+.btrow span.sub{display:block;color:var(--ink-2);font-size:13px;margin-top:3px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar i{display:block;height:100%}
+.k-P{background:var(--green)}.k-S,.k-C{background:repeating-linear-gradient(135deg,var(--ink-2) 0 2px,#fff 2px 6px)}.k-X{background:var(--ink)}.k-EXPERT{background:#fff}
+.bar i+i{border-left:1px solid var(--rule)}
+.btn{font:300 26px/1 var(--serif);text-align:right}.btn span{display:block;font:12px/1.3 var(--sans);color:var(--ink-2);margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 22px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:12px;border-radius:3px;border:1px solid var(--rule)}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+details{margin-top:12px}
+summary{cursor:pointer;font:500 14px/1.4 var(--sans)}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.t th{text-align:left;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+.n{font-family:var(--mono);font-size:12.5px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.step{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;background:#f7f7f5;font-size:14px}
+.step h3{margin:0 0 6px;font:300 19px/1.2 var(--serif)}
+@media (max-width:1000px){
+ .desk{grid-template-columns:minmax(0,1fr)}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .meta{grid-template-columns:1fr 1fr}.dhead{flex-direction:column;padding:18px 18px 14px}.dpad,.meta{padding-left:18px;padding-right:18px}
+ .btrow{grid-template-columns:minmax(0,1fr) auto}.btrow .bar{grid-column:1/-1;grid-row:2}
+ .steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.loadmsg.busy i{animation:none}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/site-check-desk">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Site Check Desk</h1>
+<p class="lead">Type an address and what you want to open there. It finds the zoning district on the city's own map, says whether that use is allowed, needs a hearing, or is not allowed, quotes the code section, lists what would slow it down, and shows how long similar permits actually took. Chicago and San Francisco, three uses.</p>
+</div>
+
+<section class="desk" id="tool" aria-label="Check a site">
+  <div class="compose">
+    <label for="addr">Address</label>
+    <input id="addr" autocomplete="off" spellcheck="false" value="">
+    <div class="lab" id="uselab">What you want to open</div>
+    <div class="seg" id="useseg" role="radiogroup" aria-labelledby="uselab">
+      <button type="button" role="radio" aria-checked="true" data-use="drive_thru">Drive-through cafe</button>
+      <button type="button" role="radio" aria-checked="false" data-use="chain_retail">Chain retail store</button>
+      <button type="button" role="radio" aria-checked="false" data-use="warehouse">Warehouse</button>
+    </div>
+    <div class="act"><button class="go" id="go" type="button">Check this site</button></div>
+    <div class="loadmsg" id="msg" role="status"><i aria-hidden="true"></i><span>Live lookups use OpenStreetMap for the address and each city's open zoning map.</span></div>
+    <div class="exlab" id="exlab">Real permitted sites from city data</div>
+    <div class="exlist" id="exlist" role="group" aria-labelledby="exlab"></div>
+  </div>
+  <article class="doc" id="memo" aria-live="polite"><div class="empty"><b>No site yet</b>Pick an example or type an address.</div></article>
+</section>
+
+<div class="layout">
+<div class="content">
+  <section id="backtest">
+  <h2>Checked against permits the cities issued</h2>
+  <p class="point" id="btpoint"></p>
+  <div class="bt" id="btrows"></div>
+  <p class="note" id="btnote"></p>
+  <details><summary>Every permit in the check</summary><div class="scroll"><table class="t" id="bttable"><thead><tr><th>City and use</th><th>Permit</th><th>Address</th><th>Zone</th><th>Call</th><th>Work description</th></tr></thead><tbody></tbody></table></div></details>
+  </section>
+
+  <section id="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Locate</h3>The address goes to OpenStreetMap for a point, then to the city's zoning map for the district under that point.</div>
+    <div class="step"><h3>Look up</h3>A hand-read rule table maps district and use to P, S or C, or not allowed, with the code text quoted. No model guesses a zoning answer.</div>
+    <div class="step"><h3>Flag</h3>Overlays that change the answer: Chicago pedestrian streets, San Francisco's formula retail rules, named districts that ban chains.</div>
+    <div class="step"><h3>Time it</h3>Every similar permit the city issued since 2019, from filing to issue, so the timeline is a real distribution, not a guess.</div>
+  </div>
+  </section>
+
+  <section id="rules">
+  <h2>Every rule it uses</h2>
+  <p class="note">Read by hand from the codes on American Legal Publishing (Chicago 2026 S-75, San Francisco 2026 S-97). Anything not in this table goes to an expert instead of getting an answer.</p>
+  <div class="scroll"><table class="t" id="ruletable"><thead><tr><th>City</th><th>Districts</th><th>Use</th><th>Call</th><th>Code text</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="limits">
+  <h2>What it will not answer</h2>
+  <p class="note">Planned Developments and Planned Manufacturing Districts in Chicago (each has its own ordinance), downtown districts, residential districts, and any San Francisco district whose table is not in the rule set. Those return "Send to an expert" with the reason. It also does not check height, parking, signs, or building code, and a hearing call is not a prediction of the hearing's outcome.</p>
+  </section>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#tool">Check a site</a><a href="#backtest">Checked against issued permits</a><a href="#how">How it works</a><a href="#rules">Every rule it uses</a><a href="#limits">What it will not answer</a></nav>
+  <div><h3>Data</h3><p>Zoning districts and permits are public: City of Chicago open data (zoning districts dj47-wfun, pedestrian streets v6kn-gc9b, building permits ydr8-5enu) and DataSF (zoning 3i4a-hu95, building permits i98e-djp9). Code text is quoted from the published codes. Geocoding is OpenStreetMap Nominatim. Nothing is synthetic; <span id="pulled"></span></p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12 with requests and shapely.</p><pre>pip install requests shapely
+python scripts/pull.py
+python -m pytest</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/site-check-desk">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const CITY={chicago:'Chicago',sf:'San Francisco'};
+const USE={drive_thru:'Drive-through cafe',chain_retail:'Chain retail store',warehouse:'Warehouse'};
+const WORD={P:'ALLOWED',S:'HEARING',C:'HEARING',X:'NOT ALLOWED',EXPERT:'SEND TO AN EXPERT'};
+const LONG={P:'Allowed by right',S:'Special use: needs a Zoning Board of Appeals hearing',C:'Conditional use: needs a Planning Commission hearing',X:'Not allowed here',EXPERT:'Send to an expert'};
+const CODE={chicago:{'17-3-02':'0-0-0-49164','17-3-05':'0-0-0-49247','17-5-02':'0-0-0-49579'},
+ sf:{'711':'0-0-0-25507','712':'0-0-0-25522','703.4':'0-0-0-25476','303.1':'0-0-0-48475','210.2':'0-0-0-20120','210.3':'0-0-0-20123'}};
+function codeLink(city,section){
+ const base=city==='chicago'?'https://codelibrary.amlegal.com/codes/chicago/latest/chicagozoning_il/':'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/';
+ for(const [k,v] of Object.entries(CODE[city])) if(section.startsWith(k)) return base+v;
+ return null;
+}
+let R,T,B,E;let use='drive_thru';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function check(city,zone,u,ped,name){
+ const c=R.cities[city];zone=(zone||'').trim().toUpperCase();name=(name||'').trim().toUpperCase();
+ for(const nr of c.name_rules||[]) if(nr.uses.includes(u)&&(new RegExp(nr.match).test(name)||new RegExp(nr.match).test(zone)))
+  return {zone,name,family:'Named district rule',status:nr.status,section:nr.section,quote:nr.quote,flags:[]};
+ for(const g of c.groups){
+  if(!new RegExp(g.match).test(zone)) continue;
+  const rule=g.uses[u]; if(!rule) break;
+  let st=rule.status; if(rule.by_prefix) st=rule.by_prefix[zone.split('-')[0]];
+  const out={zone,name,family:g.family,status:st,section:rule.section,quote:rule.quote,standard:rule.standard,flags:[]};
+  if(rule.caveat) out.flags.push(rule.caveat);
+  for(const ov of c.overlays||[]){
+   if(!ov.applies_to.includes(u)) continue;
+   if(ov.field&&ped){out.status=ov.effect;out.section=ov.section;out.quote=ov.quote;out.flags.push(ov.note);out.ped=true}
+   if(ov.name_match&&new RegExp(ov.name_match).test(name)) out.flags.push(ov.note);
+   if(ov.district_family&&new RegExp(ov.district_family).test(zone)) out.flags.push(ov.note);
+  }
+  return out;
+ }
+ for(const e of c.expert) if(new RegExp(e.match).test(zone)) return {zone,name,status:'EXPERT',why:e.why,flags:[]};
+}
+
+function slowList(city,u,v,tl){
+ const li=[];
+ if(v.status==='S') li.push(['hard','A special use goes to the Zoning Board of Appeals under 17-13-0900: public notice and a hearing before any building permit.']);
+ if(v.status==='C') li.push(['hard','A conditional use goes to the Planning Commission under Sec. 303 with neighborhood notice (Sec. 303.1(g)): plan for the hearing before the building permit.']);
+ if(v.standard) li.push(['','Use standard '+v.standard+' applies on top of the district table.']);
+ for(const f of v.flags) li.push([v.ped?'hard':'',f]);
+ if(v.status==='EXPERT') li.push(['hard',v.why]);
+ if(tl&&tl.n>=8){
+  li.push(['soft',`Half of the ${tl.n} similar permits took over ${Math.round(tl.median_days)} days from filing to issue; 1 in 10 took over ${tl.p90_days}.`]);
+  if(tl.slowest&&tl.slowest[0]) li.push(['',`Slowest: ${tl.slowest[0].days} days at ${tl.slowest[0].address} (permit ${tl.slowest[0].permit}).`]);
+ } else if(tl&&tl.n) li.push(['',`Only ${tl.n} similar permits since ${T.since}, so treat the timeline as thin.`]);
+ return li;
+}
+
+function timeline(tl){
+ if(!tl||!tl.n||!tl.all_days) return '<p class="tlcap">No similar permits in the city data for this use.</p>';
+ const d=tl.all_days, W=600, H=96, L=8, Rr=W-8, top=18;
+ const max=Math.max(60,Math.ceil(d[d.length-1]/100)*100);
+ const x=v=>L+(Rr-L)*v/max;
+ let dots='';const lane={};
+ d.forEach(v=>{const k=Math.round(x(v)/6);lane[k]=(lane[k]||0)+1;const row=lane[k]-1;if(row<7)dots+=`<circle cx="${x(v).toFixed(1)}" cy="${top+50-row*6}" r="2.6" fill="var(--ink)" opacity=".55"/>`});
+ const ticks=[0,max/4,max/2,3*max/4,max].map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${top+58}" y2="${top+62}" stroke="var(--rule)"/><text x="${x(t)}" y="${top+75}" text-anchor="${t===0?'start':t===max?'end':'middle'}">${Math.round(t)} d</text>`).join('');
+ return `<div class="tl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Days from filing to issue for ${tl.n} similar permits">
+ <rect x="${x(tl.p25_days)}" y="${top+4}" width="${Math.max(2,x(tl.p75_days)-x(tl.p25_days))}" height="52" rx="6" fill="var(--green-wash)"/>
+ ${dots}
+ <line x1="${x(tl.median_days)}" x2="${x(tl.median_days)}" y1="${top}" y2="${top+58}" stroke="var(--green)" stroke-width="2"/>
+ <text x="${x(tl.median_days)}" y="${top-6}" text-anchor="${x(tl.median_days)>W-120?'end':'middle'}" style="fill:var(--green)">median ${Math.round(tl.median_days)} d</text>
+ <line x1="${x(tl.p90_days)}" x2="${x(tl.p90_days)}" y1="${top+4}" y2="${top+56}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+ <text x="${x(tl.p90_days)}" y="${top+12}" text-anchor="${x(tl.p90_days)>W-80?'end':'start'}" dx="${x(tl.p90_days)>W-80?-4:4}">1 in 10 slower</text>
+ <line x1="${L}" x2="${Rr}" y1="${top+58}" y2="${top+58}" stroke="var(--rule)"/>${ticks}</svg>
+ <p class="tlcap">Each dot is one permit issued since ${esc(T.since)}, filing to issue. The green band is the middle half.</p></div>`;
+}
+
+function render(site){
+ const {city,u,addr,zone,name,ped,via}=site;
+ const v=check(city,zone,u,ped,name)||{status:'EXPERT',why:'No district found under this point.',flags:[]};
+ const tl=T.cities[city][u];
+ const link=v.section?codeLink(city,v.section):null;
+ $('#memo').innerHTML=`<div class="dhead"><div><h2>${esc(addr)}</h2><div class="dsub">${esc(CITY[city])} · zone ${esc(zone||'none found')}${name&&name!==zone?' · '+esc(name.toLowerCase()):''}${ped?' · pedestrian street':''}</div></div><span class="status s-${v.status}">${WORD[v.status]}</span></div>
+ <dl class="meta"><div><dt>Use</dt><dd>${esc(USE[u])}</dd></div><div><dt>Call</dt><dd>${esc(LONG[v.status])}</dd></div><div><dt>Source</dt><dd>${esc(via)}</dd></div></dl>
+ <div class="dpad">${v.quote?`<h3>The rule</h3><div class="quote">${esc(v.quote)}<br>${link?`<a href="${link}" rel="noopener">${esc(R.cities[city].code_name)}, ${esc(v.section)}</a>`:esc(v.section)}</div>`:''}
+ <h3>What would slow this down</h3><ul class="slow">${slowList(city,u,v,tl).map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('')}</ul>
+ <h3>How long similar permits took in ${esc(CITY[city])}</h3>${timeline(tl)}</div>`;
+}
+
+function setMsg(t,k){$('#msg').className='loadmsg '+(k||'');$('#msg span').textContent=t}
+
+async function live(){
+ const q=$('#addr').value.trim(); if(!q) return;
+ document.querySelectorAll('.ex').forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('#go').disabled=true;setMsg('Finding the address on OpenStreetMap...','busy');
+ try{
+  const g=await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q))).json();
+  if(!g.length) throw new Error('OpenStreetMap could not find that address. Try adding the city.');
+  const lat=+g[0].lat, lon=+g[0].lon;
+  let city=null;
+  if(lat>41.64&&lat<42.03&&lon>-87.95&&lon<-87.52) city='chicago';
+  if(lat>37.70&&lat<37.84&&lon>-122.52&&lon<-122.35) city='sf';
+  if(!city) throw new Error('That address is outside Chicago and San Francisco, the two cities in the rule table.');
+  setMsg('Looking up the zoning district on the city map...','busy');
+  let zone,name='',ped=false;
+  const pt=`intersects(the_geom,'POINT (${lon} ${lat})')`;
+  if(city==='chicago'){
+   const [z,p]=await Promise.all([
+    fetch('https://data.cityofchicago.org/resource/dj47-wfun.json?$select=zone_class&$where='+encodeURIComponent(pt)).then(r=>r.json()),
+    fetch('https://data.cityofchicago.org/resource/v6kn-gc9b.json?$select=name&$where='+encodeURIComponent(pt)).then(r=>r.json())]);
+   if(z[0]){zone=z[0].zone_class;ped=p.length>0}
+  } else {
+   const z=await (await fetch('https://data.sfgov.org/resource/3i4a-hu95.json?$select=zoning_sim,districtna&$where='+encodeURIComponent(pt))).json();
+   if(z[0]){zone=z[0].zoning_sim;name=z[0].districtna||''}
+  }
+  render({city,u:use,addr:g[0].display_name.split(',').slice(0,3).join(','),zone,name,ped,via:'Live lookup now'});
+  setMsg('Done. Address from OpenStreetMap, district from the city zoning map.','ok');
+ }catch(e){setMsg(e.message||'A lookup failed. The examples still work.','err')}
+ $('#go').disabled=false;
+}
+
+async function boot(){
+ [R,T,B,E]=await Promise.all(['rules.json','data/timelines.json','data/backtest.json','data/examples.json'].map(f=>fetch(f).then(r=>r.json())));
+ $('#pulled').textContent=`permit data pulled ${T.pulled}, covering permits issued since ${T.since}.`;
+ const ex=$('#exlist');
+ E.forEach((s,i)=>{const b=document.createElement('button');b.className='ex';b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span>${esc(s.addr)}</span><small>${esc(CITY[s.city])} · ${esc(USE[s.u])}</small>`;
+  b.onclick=()=>{document.querySelectorAll('.ex').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));use=s.u;syncSeg();$('#addr').value=s.addr+', '+CITY[s.city];render(s);setMsg('Example from the city permit data. Type any address to check it live.','ok')};
+  ex.appendChild(b)});
+ ex.firstChild&&ex.firstChild.click();
+ backtest();rules();
+}
+function syncSeg(){document.querySelectorAll('#useseg button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.use===use)))}
+document.querySelectorAll('#useseg button').forEach(b=>b.onclick=()=>{use=b.dataset.use;syncSeg()});
+$('#go').onclick=live;$('#addr').addEventListener('keydown',e=>{if(e.key==='Enter')live()});
+
+function backtest(){
+ const rows=[];let tb='';
+ for(const [city,uses] of Object.entries(B.cities)) for(const [u,s] of Object.entries(uses)){
+  const n=s.cases.length;if(!n) continue;
+  const order=['P','S','C','X','EXPERT'];
+  const bar=order.filter(k=>s.tally[k]).map(k=>`<i class="k-${k}" style="width:${100*s.tally[k]/n}%" title="${LONG[k]}: ${s.tally[k]}"></i>`).join('');
+  const answered=n-(s.tally.EXPERT||0);
+  const parts=order.filter(k=>s.tally[k]).map(k=>`${s.tally[k]} ${k==='EXPERT'?'to an expert':k==='X'?'not allowed':k==='P'?'by right':'hearing'}`).join(', ');
+  rows.push(`<div class="btrow"><div><b>${CITY[city]}, ${USE[u].toLowerCase()}</b><span class="sub">${parts}</span></div><div class="bar" role="img" aria-label="${parts}">${bar}</div><div class="btn">${answered}<span>of ${n} answered</span></div></div>`);
+  for(const c of s.cases) tb+=`<tr><td>${CITY[city]}, ${USE[u].toLowerCase()}</td><td class="n">${esc(c.permit)}</td><td>${esc(c.address)}</td><td class="n">${esc(c.zone)}${c.district&&c.district!==c.zone?'<br>'+esc(c.district.toLowerCase()):''}</td><td>${WORD[c.verdict]}</td><td>${esc(c.description)}</td></tr>`;
+ }
+ $('#btrows').innerHTML=rows.join('')+`<div class="legend"><span><i class="k-P"></i>Allowed by right</span><span><i class="k-S"></i>Hearing</span><span><i class="k-X"></i>Not allowed</span><span><i class="k-EXPERT"></i>Sent to an expert</span></div>`;
+ $('#bttable tbody').innerHTML=tb;
+ $('#btpoint').innerHTML=B.point||'';$('#btnote').innerHTML=B.note||'';
+}
+function rules(){
+ let h='';
+ for(const [city,c] of Object.entries(R.cities)){
+  for(const g of c.groups) for(const [u,r] of Object.entries(g.uses)){
+   const st=r.by_prefix?Object.entries(r.by_prefix).map(([k,v])=>k+' '+v).join(', '):r.status;
+   h+=`<tr><td>${CITY[city]}</td><td>${esc(g.family)}</td><td>${USE[u]}</td><td class="n">${esc(st)}</td><td class="n">${esc(r.section)}: ${esc(r.quote)}</td></tr>`;
+  }
+  for(const nr of c.name_rules||[]) h+=`<tr><td>${CITY[city]}</td><td>Named districts</td><td>${nr.uses.map(u=>USE[u]).join(', ')}</td><td class="n">${nr.status}</td><td class="n">${esc(nr.section)}: ${esc(nr.quote)}</td></tr>`;
+  for(const ov of c.overlays||[]) if(ov.quote) h+=`<tr><td>${CITY[city]}</td><td>Overlay</td><td>${ov.applies_to.map(u=>USE[u]).join(', ')}</td><td class="n">${ov.effect||''}</td><td class="n">${esc(ov.section)}: ${esc(ov.quote)}</td></tr>`;
+ }
+ $('#ruletable tbody').innerHTML=h;
+}
+boot();
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/site-check-desk">github.com/pg2342-hub/site-check-desk</a></footer><!-- /demo-chrome -->
+</body></html>

@@ -1,0 +1,56 @@
+[
+ {
+  "city": "chicago",
+  "u": "drive_thru",
+  "addr": "5947 S Kedzie Ave",
+  "zone": "B3-1",
+  "name": "",
+  "ped": false,
+  "via": "Site of permit 101087047, issued 2026-11-24"
+ },
+ {
+  "city": "chicago",
+  "u": "warehouse",
+  "addr": "10310 S Woodlawn Ave",
+  "zone": "M3-3",
+  "name": "",
+  "ped": false,
+  "via": "Site of permit 101078843, issued 2026-07-10"
+ },
+ {
+  "city": "chicago",
+  "u": "warehouse",
+  "addr": "2260 W 47Th St",
+  "zone": "PMD 8",
+  "name": "",
+  "ped": false,
+  "via": "Site of permit 101074708, issued 2026-07-17"
+ },
+ {
+  "city": "sf",
+  "u": "chain_retail",
+  "addr": "3550 Mission St",
+  "zone": "NCD",
+  "name": "MISSION BERNAL NEIGHBORHOOD COMMERCIAL DISTRICT",
+  "ped": false,
+  "via": "Site of permit 202210214944, issued 2022-11-15"
+ },
+ {
+  "city": "sf",
+  "u": "drive_thru",
+  "addr": "1868 Lombard St",
+  "zone": "NC-3",
+  "name": "NEIGHBORHOOD COMMERCIAL, MODERATE SCALE",
+  "ped": false,
+  "via": "Site of permit 202607024499 (a formula retail permit)"
+ },
+ {
+  "city": "chicago",
+  "u": "drive_thru",
+  "addr": "1103 West Bryn Mawr Avenue",
+  "zone": "B3-5",
+  "name": "",
+  "ped": true,
+  "via": "City zoning map and pedestrian street layer"
+ }
+]
