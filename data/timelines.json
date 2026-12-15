@@ -1,0 +1,178 @@
+{
+ "pulled": "2026-12-15",
+ "since": "2019-01-01",
+ "cities": {
+  "chicago": {
+   "drive_thru": {
+    "n": 53,
+    "median_days": 138,
+    "p25_days": 21,
+    "p75_days": 228,
+    "p90_days": 323,
+    "max_days": 709,
+    "slowest": [
+     {
+      "permit": "100945736",
+      "days": 709,
+      "address": "6417 S CICERO AVE",
+      "description": "SPR 2019 CBC: ERECT A NEW 1 STORY \u00bfSHELL BUILDING ONLY\u00bf  FOR A RETAIL COFFEE SHOP WITH A DRIVE-THRU TO INCLUDE 29 PARKING SPACES, TRASH ENCLOSURE, CIVIL, LANDSC"
+     },
+     {
+      "permit": "101063869",
+      "days": 564,
+      "address": "3843 N CICERO AVE",
+      "description": "SC 2019 CBC: NEW CONSTRUCTION OF 1,710 SF DUNKIN DRIVE THRU WITH OCCUPANCY TYPE A2- ASSEMBLY WITH UNDER 50 OCCUPANTS. WORK INCLUDES SITE, ARCHITECTURAL, MECHANI"
+     },
+     {
+      "permit": "100917489",
+      "days": 481,
+      "address": "10800 S DOTY AVE E",
+      "description": "NEW CONSTRUCTION OF 1-STORY FAST FOOD RESTAURANT BUILDING WITH DRIVE THRU AND ASSOCIATED SITE WORK INCLUDING PARKING AND LANDSCAPING PER PLANS  (OCCUPANCY: M-ME"
+     }
+    ]
+   },
+   "warehouse": {
+    "n": 65,
+    "median_days": 99,
+    "p25_days": 14,
+    "p75_days": 157,
+    "p90_days": 340,
+    "max_days": 1076,
+    "slowest": [
+     {
+      "permit": "101024440",
+      "days": 1076,
+      "address": "2900 N WESTERN AVE",
+      "description": "NEW FOUNDATIN ONLY FOR NEW 2 STORY WAREHOUSE AND DISTRIBUTION AS PER PLANS"
+     },
+     {
+      "permit": "101040271",
+      "days": 531,
+      "address": "4002 S PRINCETON AVE",
+      "description": "(DIRECT DEVELOPER SERVICES / 2019 CBC) NEW CONSTRUCTION OF A 1-STORY WAREHOUSE TO INCLUDE AT-GRADE PARKING LOT AND ASSOCIATED SITE WORK, AS PER PLANS. (OCCUPANC"
+     },
+     {
+      "permit": "100772720",
+      "days": 501,
+      "address": "2920 W BELMONT AVE",
+      "description": "NEW 2ND AND 3RD STORY ADDITIONS WITH ROOF TOP PENTHOUSE STAIR ENCLOSURE (MAINTENANCE ACCESS ONLY, NO ROOF DECK), NEW 4 DU WITHIN NEW ADDITIONS, CONVERT FROM WAR"
+     }
+    ]
+   },
+   "chain_retail": {
+    "n": 1347,
+    "median_days": 23,
+    "p25_days": 0,
+    "p75_days": 85,
+    "p90_days": 175,
+    "max_days": 985,
+    "slowest": [
+     {
+      "permit": "100731851",
+      "days": 985,
+      "address": "9140 S BALTIMORE AVE",
+      "description": "INTERIOR BUILDOUT OF 2 RETAIL SPACES ON FIRST FLOOR AS PER PLANS FOR 2 STORY BRICK BUILDING.        **CERTIFIED PLAN CORRECTIONS PROJECT - CONDITIONAL PERMIT: S"
+     },
+     {
+      "permit": "100752696",
+      "days": 845,
+      "address": "3343 W CHICAGO AVE",
+      "description": "INTERIOR RENOVATION OF 1 GROUND FL COMMERCIAL UNIT,INCREASE HEIGHT OF BASEMENT AND RENOVATION OF 1 D.U.: 1153 SQ FT CLASS PP GENERAL RETAIL SPACE/ CLOTHING STOR"
+     },
+     {
+      "permit": "100841569",
+      "days": 755,
+      "address": "5200 N SHERIDAN RD",
+      "description": "INTERIOR ALTERATIONS OF THE 1ST FLOOR RETAIL SPACE AT THE EXISTING 8-STORY COMMERCIAL / RESIDENTIAL BUILDING TO ESTABLISH AN INDOOR RECREATION SPACE WITH AN ACC"
+     }
+    ]
+   }
+  },
+  "sf": {
+   "chain_retail": {
+    "n": 30,
+    "median_days": 51.0,
+    "p25_days": 24,
+    "p75_days": 125,
+    "p90_days": 435,
+    "max_days": 601,
+    "slowest": [
+     {
+      "permit": "201807114348",
+      "days": 601,
+      "address": "3501 Geary Bl",
+      "description": "install millwork sales floor fixtures. install vinyl flooring on sales area maher not req. establish a formula retail use d.b.a. t-mobile."
+     },
+     {
+      "permit": "201803214272",
+      "days": 527,
+      "address": "1000 Cortland Av",
+      "description": "change of use from hair salon to a full service restaurant - not formula retail. interior walls, kitchen equipment, sushi counter and fully complliant ada restr"
+     },
+     {
+      "permit": "201907095386",
+      "days": 435,
+      "address": "645 Irving St",
+      "description": "alterations/remodel (e) tea shop. formula retail use d.b.a. yi fang taiwan fruit tea."
+     }
+    ]
+   },
+   "warehouse": {
+    "n": 6,
+    "median_days": 481.5,
+    "p25_days": 301,
+    "p75_days": 619,
+    "p90_days": 1174,
+    "max_days": 1174,
+    "slowest": [
+     {
+      "permit": "202212208746",
+      "days": 1174,
+      "address": "1901 Jerrold Av",
+      "description": "to erect a 1-story, type vb, s2 warehouse building."
+     },
+     {
+      "permit": "202101152818",
+      "days": 619,
+      "address": "16 Toland St",
+      "description": "erect 2-story type v, restaurant/warehouse. pa #202003267207 emergency demo"
+     },
+     {
+      "permit": "202101303693",
+      "days": 580,
+      "address": "2285 Jerrold Av",
+      "description": "erect 6 stories commerical and self storage building"
+     }
+    ]
+   },
+   "drive_thru": {
+    "n": 10,
+    "median_days": 251.5,
+    "p25_days": 27,
+    "p75_days": 532,
+    "p90_days": 978,
+    "max_days": 978,
+    "slowest": [
+     {
+      "permit": "201803284792",
+      "days": 978,
+      "address": "16 Seacliff Av",
+      "description": "horiz rear addition and side add'n/infill @ 3-story single fam bldg. (n) flat raised roof @ portion of 3rd flr. (n) driveway & curb cut to access (n) 1st flr ga"
+     },
+     {
+      "permit": "201912189884",
+      "days": 797,
+      "address": "127 Collingwood St",
+      "description": "enclosing (e) driveway area as ground flr reception and hallway. converting unused garage into program space with accessible route through rear yard."
+     },
+     {
+      "permit": "202104219009",
+      "days": 532,
+      "address": "1013 Guerrero St",
+      "description": "interior remodel. remove (e) non-conforming shed addition. new driveway curb cut & garage. curb cut. new and/or replace doors, windows & skylights throughout. p"
+     }
+    ]
+   }
+  }
+ }
+}
